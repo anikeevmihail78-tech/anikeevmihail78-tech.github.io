@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YarBot — Telegram-боты и автоматизация для бизнеса в Ярославле</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#ffffff; --ink:#101828; --muted:#5b6b83; --line:#e4e9f2;
+    --blue:#1d4ed8; --blue2:#3b82f6; --green:#0e9f6e; --soft:#eaf1ff;
+    --shadow:0 10px 30px rgba(16,24,40,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(160deg,#0b1b3a 0%,#12306b 55%,#1d4ed8 100%);color:#fff;padding:54px 0 46px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:40px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+  .logo span{display:inline-flex;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--blue);align-items:center;justify-content:center;font-size:18px}
+  .top .links{display:flex;gap:22px;font-size:14px;opacity:.9}
+  header h1{font-size:44px;line-height:1.12;letter-spacing:-1px;margin:0 0 16px;max-width:820px}
+  header p{font-size:18px;color:#c9d8f5;max-width:720px;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;border-radius:10px;padding:13px 20px;font-weight:700;font-size:15px}
+  .btn-p{background:#fff;color:#12306b}
+  .btn-s{border:1px solid rgba(255,255,255,.45);color:#fff}
+  .facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}
+  .fact b{display:block;font-size:26px;line-height:1.1}
+  .fact span{font-size:13px;color:#b9cdf2}
+
+  section{padding:54px 0}
+  h2{font-size:30px;letter-spacing:-.6px;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 28px;max-width:760px}
+
+  .case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow);margin-bottom:24px}
+  .case .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}
+  .case h3{margin:0;font-size:23px;letter-spacing:-.3px}
+  .pill{background:var(--soft);color:var(--blue);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+  .case .role{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}header h1{font-size:32px}.facts{gap:22px}}
+  .case h4{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .case ul{margin:0;padding-left:18px}
+  .case li{margin:6px 0}
+  .stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .tag{background:#f1f4fa;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;color:#3d4a61}
+  .adapt{margin-top:18px;background:#f7fbff;border:1px dashed #bcd2f7;border-radius:10px;padding:12px 14px;font-size:14px;color:#29456f}
+  .shots{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:20px}
+  .shots img{width:100%;display:block;border:1px solid var(--line);border-radius:12px}
+  @media(max-width:820px){.shots{grid-template-columns:1fr}}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .serv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .serv b{display:block;font-size:17px;margin-bottom:4px}
+  .serv .price{color:var(--blue);font-weight:800;font-size:20px;margin:6px 0}
+  .serv .term{color:var(--muted);font-size:13px}
+  .serv p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step b{display:block;margin:6px 0 4px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+
+  .ctaBox{background:linear-gradient(135deg,#0b1b3a,#1d4ed8);color:#fff;border-radius:20px;padding:38px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+  .ctaBox h2{margin:0 0 8px;color:#fff}
+  .ctaBox p{margin:0;color:#c9d8f5;max-width:560px}
+  footer{padding:28px 0 50px;color:var(--muted);font-size:13px}
+
+  .note{background:#fff8e6;border:1px solid #f2dfa8;border-radius:12px;padding:14px 18px;font-size:14px;color:#7a5500;margin:24px 0 0}
+  @media print{header{background:#12306b !important;-webkit-print-color-adjust:exact}body{background:#fff}.case,.serv,.step{box-shadow:none}.ctaBox{-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><span>Я</span> YarBot</div>
+      <div class="links">
+        <a href="#cases" style="color:#fff">Кейсы</a>
+        <a href="#services" style="color:#fff">Услуги</a>
+        <a href="#how" style="color:#fff">Как работаю</a>
+        <a href="#contact" style="color:#fff">Контакты</a>
+      </div>
+    </div>
+    <h1>Telegram-боты и автоматизация для малого бизнеса в Ярославле</h1>
+    <p>Меня зовут Михаил. Делаю системы, которые заменяют ручную работу: запись клиентов, приём заказов, склад, напоминания, отчёты. Показываю работающие проекты, а не картинки.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="https://t.me/leopard01222">Написать в Telegram</a>
+      <a class="btn btn-s" href="#cases">Смотреть кейсы</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2</b><span>рабочие системы<br>в продакшене</span></div>
+      <div class="fact"><b>aiogram 3.x</b><span>асинхронный Python<br>+ Mini Apps</span></div>
+      <div class="fact"><b>1–14 дней</b><span>от простого бота<br>до магазина</span></div>
+      <div class="fact"><b>Ярославль</b><span>можно встретиться<br>и показать вживую</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="cases">
+  <div class="wrap">
+    <h2>Кейсы</h2>
+    <p class="lead">Два реальных проекта. Данные клиентов скрыты, интерфейс и логика — настоящие.</p>
+
+    <article class="case">
+      <div class="head">
+        <div>
+          <h3>CRM-ассистент для логопеда и дефектолога</h3>
+          <p class="role">Telegram-бот + Mini App · карточки детей, расписание, отчёты, диагностика</p>
+        </div>
+        <span class="pill">2026 · клиентский проект</span>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Задача</h4>
+          <ul>
+            <li>Специалист вёл карточки детей, расписание и отчёты в Excel и на бумаге.</li>
+            <li>Нужны напоминания, быстрый доступ с телефона и единая база.</li>
+            <li>Родители должны видеть домашние задания без звонков.</li>
+          </ul>
+          <h4 style="margin-top:18px">Что сделано</h4>
+          <ul>
+            <li>Ролевая модель: администратор, специалист, родитель.</li>
+            <li>Карточки детей, расписание с перетаскиванием занятий в Mini App.</li>
+            <li>Голосовые отчёты: речь → текст, динамика развития.</li>
+            <li>Диагностика по методикам с выгрузкой в DOCX.</li>
+            <li>Напоминания по расписанию, каталог игр, нечёткий поиск имён.</li>
+            <li>База в Excel с кэшем и резервными копиями.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Результат</h4>
+          <p>Один бот заменил Excel, бумажные карточки и переписку в мессенджерах. Расписание, отчёты и задания — в телефоне, напоминания приходят сами.</p>
+          <h4 style="margin-top:18px">Кому подойдёт</h4>
+          <ul>
+            <li>Логопеды, психологи, репетиторы, детские центры.</li>
+            <li>Клиники и кабинеты с записью на приём.</li>
+            <li>Любая сфера, где есть клиентская база и повторные визиты.</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">Python 3.11+</span><span class="tag">aiogram 3.x</span><span class="tag">FSM</span>
+            <span class="tag">Mini App (HTML/JS)</span><span class="tag">Yandex Cloud</span><span class="tag">YandexGPT / SpeechKit</span>
+            <span class="tag">APScheduler</span><span class="tag">Excel-БД</span><span class="tag">Pillow</span>
+          </div>
+        </div>
+      </div>
+      <div class="shots">
+        <img src="raspisanie.jpg" alt="Расписание занятий в Mini App: сетка недели и карточки клиентов">
+        <img src="diagnostika.jpg" alt="Экран диагностики: поля клиента и критерии оценки">
+      </div>
+      <div class="adapt">Для вашего бизнеса это превращается в «бот записи»: клиент выбирает услугу и время, вы получаете заявку, бот напоминает о визите. Срок — 3–5 дней.</div>
+    </article>
+
+    <article class="case">
+      <div class="head">
+        <div>
+          <h3>Мини-ERP для семейной фермы</h3>
+          <p class="role">Telegram-бот · витрина, корзина, предоплата, цех, доставка</p>
+        </div>
+        <span class="pill">2026 · клиентский проект</span>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Задача</h4>
+          <ul>
+            <li>Заказы на мясо принимались в переписке, вес и суммы считались вручную.</li>
+            <li>Цеху нужен сводный лист: что и сколько резать.</li>
+            <li>Курьеру — маршрут, клиенту — чек и статус заказа.</li>
+          </ul>
+          <h4 style="margin-top:18px">Что сделано</h4>
+          <ul>
+            <li>Витрина с категориями, фото и пагинацией.</li>
+            <li>Корзина с точечным удалением и «умной памятью» адреса и телефона.</li>
+            <li>Предоплата 50% с загрузкой чека и модерацией.</li>
+            <li>Сводный фасовочный лист для цеха по видам мяса.</li>
+            <li>Пошаговое взвешивание и пересчёт суммы к доплате.</li>
+            <li>Мульти-маршрут для курьера в Яндекс.Картах.</li>
+            <li>Рассылка с защитой от лимитов Telegram.</li>
+            <li>Синхронизация с Google Таблицами и локальный кэш SQLite.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Результат</h4>
+          <p>Заказ, фасовка, взвешивание и логистика собраны в одном боте. Если Google API недоступен, бот продолжает работать на локальной базе — клиенты не замечают сбоя.</p>
+          <h4 style="margin-top:18px">Кому подойдёт</h4>
+          <ul>
+            <li>Мясные, рыбные и фермерские лавки.</li>
+            <li>Доставка еды, пекарни, цветочные магазины.</li>
+            <li>Любой бизнес с корзиной, весом и доставкой.</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">Python 3.11+</span><span class="tag">aiogram 3.x</span><span class="tag">SQLite WAL</span>
+            <span class="tag">Google Sheets API</span><span class="tag">Pydantic</span><span class="tag">unittest</span>
+            <span class="tag">Rate limiting</span><span class="tag">Яндекс.Карты</span>
+          </div>
+        </div>
+      </div>
+      <div class="adapt">Похожего бота можно собрать для вашего магазина за 7–14 дней: витрина, корзина, оплата, уведомления и админка.</div>
+    </article>
+
+    <p class="lead" style="margin-top:6px">Также есть боты для опросов и учёта расходов — быстрые решения на 3–5 дней.</p>
+  </div>
+</section>
+
+<section id="services" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Услуги и цены</h2>
+    <p class="lead">Фиксированная стоимость до старта. Оплата: 50% предоплата, 50% после сдачи.</p>
+    <div class="grid">
+      <div class="serv"><b>Бот записи и заявок</b><div class="price">от 4 900 ₽</div><div class="term">3–5 дней</div><p>Меню услуг, выбор времени, заявка вам, напоминание клиенту.</p></div>
+      <div class="serv"><b>Магазин в Telegram</b><div class="price">от 14 900 ₽</div><div class="term">7–14 дней</div><p>Витрина, корзина, предоплата, статусы заказа, админка.</p></div>
+      <div class="serv"><b>Парсер и монитор</b><div class="price">от 3 900 ₽</div><div class="term">3–5 дней</div><p>Следит за сайтом или каналом и присылает уведомление о новом.</p></div>
+      <div class="serv"><b>Доработка и починка</b><div class="price">от 1 500 ₽</div><div class="term">1–2 дня</div><p>Исправлю кнопки, сценарии, ошибки, перенесу на сервер.</p></div>
+      <div class="serv"><b>Мини-CRM + бот</b><div class="price">от 19 900 ₽</div><div class="term">10–20 дней</div><p>Заявки, воронка, напоминания, отчёты, роли сотрудников.</p></div>
+      <div class="serv"><b>Поддержка</b><div class="price">2 000–5 000 ₽/мес</div><div class="term">по договору</div><p>Обновления, правки, мониторинг и резервные копии.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Как работаю</h2>
+    <p class="lead">Без предоплаты за «идею» и без сюрпризов в цене.</p>
+    <div class="steps">
+      <div class="step"><b>Разбор</b><p>15 минут в Telegram или лично. Смотрю задачу и говорю, нужен ли бот вообще.</p></div>
+      <div class="step"><b>ТЗ и цена</b><p>Фиксирую сценарии, срок и стоимость. Правки в объёме — бесплатно.</p></div>
+      <div class="step"><b>Работа</b><p>Каждые 2 дня показываю демо. Вы видите прогресс, а не «скоро будет».</p></div>
+      <div class="step"><b>Запуск</b><p>Переношу на сервер, даю инструкцию. 2 недели бесплатно чиню ошибки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="ctaBox">
+      <div>
+        <h2>Расскажите задачу — отвечу в течение дня</h2>
+        <p>Даже если не знаете, что именно нужно: опишите, как работаете сейчас, и я предложу решение с ценой и сроком.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn btn-p" href="https://t.me/leopard01222">Telegram: @leopard01222</a>
+        <a class="btn btn-s" href="tel:+79251344939">+7 (925) 134-49-39</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">YarBot · Михаил · Telegram-боты и автоматизация · Ярославль · 2026</div>
+</footer>
+
+</body>
+</html>
