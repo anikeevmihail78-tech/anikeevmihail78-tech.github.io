@@ -71,6 +71,17 @@
   footer{padding:28px 0 50px;color:var(--muted);font-size:13px}
 
   .note{background:#fff8e6;border:1px solid #f2dfa8;border-radius:12px;padding:14px 18px;font-size:14px;color:#7a5500;margin:24px 0 0}
+  .crm-mock{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8faff}
+  .crm-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#0f2452;color:#fff;font-size:13px;font-weight:700}
+  .crm-bar span{font-weight:500;opacity:.75}
+  .crm-body{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+  .crm-tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .crm-tile b{display:block;font-size:20px;line-height:1.2;color:var(--blue)}
+  .crm-tile span{font-size:12px;color:var(--muted)}
+  .crm-rows{padding:0 16px 16px;display:grid;gap:8px}
+  .crm-row{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px}
+  .crm-row em{font-style:normal;color:var(--muted);text-align:right}
+  @media(max-width:620px){.crm-body{grid-template-columns:1fr 1fr}.crm-row{flex-direction:column;gap:2px}.crm-row em{text-align:left}}
   @media print{header{background:#12306b !important;-webkit-print-color-adjust:exact}body{background:#fff}.case,.serv,.step{box-shadow:none}.ctaBox{-webkit-print-color-adjust:exact}}
 </style>
 </head>
@@ -105,7 +116,7 @@
 <section id="cases">
   <div class="wrap">
     <h2>Кейсы</h2>
-    <p class="lead">Два реальных проекта. Данные клиентов скрыты, интерфейс и логика — настоящие.</p>
+    <p class="lead">Два реальных проекта и концепт CRM для частной школы. Данные клиентов скрыты, интерфейс и логика реальных проектов — настоящие.</p>
 
     <article class="case">
       <div class="head">
@@ -201,6 +212,67 @@
         </div>
       </div>
       <div class="adapt">Похожего бота можно собрать для вашего магазина за 7–14 дней: витрина, корзина, оплата, уведомления и админка.</div>
+    </article>
+
+    <article class="case">
+      <div class="head">
+        <div>
+          <h3>CRM для частной школы</h3>
+          <p class="role">Учебный центр · ученики, расписание, оплаты, родители и преподаватели в одном окне</p>
+        </div>
+        <span class="pill">2026 · концепт / демо-проект</span>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Задача</h4>
+          <ul>
+            <li>Администратор ведёт учеников в Excel, расписание — в таблицах, оплаты — в блокноте.</li>
+            <li>Родители звонят узнать домашнее задание, долг по оплате и перенос занятия.</li>
+            <li>Преподаватели сдают посещаемость и оценки на бумаге, отчёты собираются вручную.</li>
+          </ul>
+          <h4 style="margin-top:18px">Что сделано</h4>
+          <ul>
+            <li>Единая карточка ученика: родители, класс, договор, посещаемость, оценки, оплаты.</li>
+            <li>Расписание по классам, кабинетам и преподавателям, замены и переносы занятий.</li>
+            <li>Электронный журнал и домашние задания, уведомления родителям в Telegram.</li>
+            <li>Финансы: счета, рассрочка, контроль задолженностей и зарплат преподавателей.</li>
+            <li>Воронка приёма: заявки на пробные занятия с сайта и из Telegram.</li>
+            <li>Роли: администратор, методист, преподаватель, бухгалтер, родитель.</li>
+            <li>Отчёты: загрузка преподавателей, долги, движение учеников, конверсия заявок.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Результат</h4>
+          <p>Администратор видит школу целиком: кто учится, когда занятие, кто должен оплатить и сколько заявок пришло за день. Родители получают ответы в Telegram, преподаватели заполняют журнал с телефона.</p>
+          <h4 style="margin-top:18px">Кому подойдёт</h4>
+          <ul>
+            <li>Частные школы, учебные центры, языковые и IT-школы.</li>
+            <li>Кружки, секции и детские центры с абонементами.</li>
+            <li>Репетиторские центры с несколькими преподавателями.</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">Python 3.12</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
+            <span class="tag">aiogram 3.x</span><span class="tag">Telegram Mini App</span><span class="tag">Redis</span>
+            <span class="tag">Excel / Google Sheets</span><span class="tag">Docker</span>
+          </div>
+        </div>
+      </div>
+      <div class="crm-mock" aria-label="Макет дашборда CRM для частной школы">
+        <div class="crm-bar">Школа · Панель администратора <span>расписание · ученики · оплаты</span></div>
+        <div class="crm-body">
+          <div class="crm-tile"><b>128</b><span>учеников</span></div>
+          <div class="crm-tile"><b>14</b><span>преподавателей</span></div>
+          <div class="crm-tile"><b>7</b><span>классов и групп</span></div>
+          <div class="crm-tile"><b>3</b><span>оплаты за сегодня</span></div>
+        </div>
+        <div class="crm-rows">
+          <div class="crm-row"><span><b>9:00</b> · Математика, 7А · каб. 204 — Иванова А. П.</span><em>проведено</em></div>
+          <div class="crm-row"><span><b>10:30</b> · Английский, 5Б · каб. 108 — Смирнов Д. В.</span><em>идёт сейчас</em></div>
+          <div class="crm-row"><span><b>Заявка с сайта</b> · пробное занятие · Аня К., 4 класс</span><em>новый лид</em></div>
+          <div class="crm-row"><span><b>Оплата</b> · Иванов И., 7А · абонемент на декабрь</span><em>оплачено 12 000 ₽</em></div>
+        </div>
+      </div>
+      <div class="adapt">Концепт показывает, как может выглядеть CRM для частной школы. Под ваш учебный центр её можно собрать как отдельный продукт: администратор, преподаватели, родители и Telegram-бот в одном контуре.</div>
     </article>
 
     <p class="lead" style="margin-top:6px">Также есть боты для опросов и учёта расходов — быстрые решения на 3–5 дней.</p>
