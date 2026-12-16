@@ -71,17 +71,7 @@
   footer{padding:28px 0 50px;color:var(--muted);font-size:13px}
 
   .note{background:#fff8e6;border:1px solid #f2dfa8;border-radius:12px;padding:14px 18px;font-size:14px;color:#7a5500;margin:24px 0 0}
-  .crm-mock{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f8faff}
-  .crm-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#0f2452;color:#fff;font-size:13px;font-weight:700}
-  .crm-bar span{font-weight:500;opacity:.75}
-  .crm-body{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
-  .crm-tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
-  .crm-tile b{display:block;font-size:20px;line-height:1.2;color:var(--blue)}
-  .crm-tile span{font-size:12px;color:var(--muted)}
-  .crm-rows{padding:0 16px 16px;display:grid;gap:8px}
-  .crm-row{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px}
-  .crm-row em{font-style:normal;color:var(--muted);text-align:right}
-  @media(max-width:620px){.crm-body{grid-template-columns:1fr 1fr}.crm-row{flex-direction:column;gap:2px}.crm-row em{text-align:left}}
+  .shotnote{font-size:12px;color:var(--muted);margin:8px 0 0}
   @media print{header{background:#12306b !important;-webkit-print-color-adjust:exact}body{background:#fff}.case,.serv,.step{box-shadow:none}.ctaBox{-webkit-print-color-adjust:exact}}
 </style>
 </head>
@@ -257,21 +247,11 @@
           </div>
         </div>
       </div>
-      <div class="crm-mock" aria-label="Макет дашборда CRM для частной школы">
-        <div class="crm-bar">Школа · Панель администратора <span>расписание · ученики · оплаты</span></div>
-        <div class="crm-body">
-          <div class="crm-tile"><b>128</b><span>учеников</span></div>
-          <div class="crm-tile"><b>14</b><span>преподавателей</span></div>
-          <div class="crm-tile"><b>7</b><span>классов и групп</span></div>
-          <div class="crm-tile"><b>3</b><span>оплаты за сегодня</span></div>
-        </div>
-        <div class="crm-rows">
-          <div class="crm-row"><span><b>9:00</b> · Математика, 7А · каб. 204 — Иванова А. П.</span><em>проведено</em></div>
-          <div class="crm-row"><span><b>10:30</b> · Английский, 5Б · каб. 108 — Смирнов Д. В.</span><em>идёт сейчас</em></div>
-          <div class="crm-row"><span><b>Заявка с сайта</b> · пробное занятие · Аня К., 4 класс</span><em>новый лид</em></div>
-          <div class="crm-row"><span><b>Оплата</b> · Иванов И., 7А · абонемент на декабрь</span><em>оплачено 12 000 ₽</em></div>
-        </div>
+      <div class="shots" style="grid-template-columns:1fr 1fr">
+        <img src="crm-school-1.jpg" alt="Дашборд CRM частной школы: расписание на сегодня, оплаты и заявки на пробные занятия">
+        <img src="crm-school-2.jpg" alt="Кабинет родителя в Telegram Mini App: расписание, домашние задания и оплаты">
       </div>
+      <p class="shotnote">Иллюстрации-макеты к концепту: панель администратора и кабинет родителя в Telegram Mini App.</p>
       <div class="adapt">Концепт показывает, как может выглядеть CRM для частной школы. Под ваш учебный центр её можно собрать как отдельный продукт: администратор, преподаватели, родители и Telegram-бот в одном контуре.</div>
     </article>
 
