@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PawStep — демо приложения для GPS-ошейника</title>
+<style>
+  :root{
+    --g:#16a34a; --g2:#22c55e; --gd:#0f7a3d; --ink:#10201a; --muted:#6b7c74;
+    --bg:#f2f6f3; --card:#ffffff; --line:#e3ebe6; --amber:#f59e0b; --blue:#0ea5e9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 15% 10%, #dff3e6 0%, transparent 60%),
+      radial-gradient(700px 500px at 85% 90%, #e3eefc 0%, transparent 60%),
+      #eef3ef;
+    display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:22px 12px;
+  }
+  .stage{display:flex; flex-direction:column; align-items:center; gap:14px}
+  .caption{font-size:12.5px; color:#5b6f66; text-align:center; max-width:420px}
+  .caption b{color:var(--gd)}
+  .phone{
+    width:390px; height:760px; background:#0d1117; border-radius:46px; padding:10px;
+    box-shadow:0 30px 60px -20px rgba(16,32,26,.45), 0 0 0 2px #1b2420 inset;
+    position:relative; flex:none;
+  }
+  .screen{
+    width:100%; height:100%; background:var(--bg); border-radius:37px; overflow:hidden;
+    position:relative; display:flex; flex-direction:column;
+  }
+  .statusbar{display:flex; justify-content:space-between; align-items:center; padding:12px 22px 4px; font-size:13px; font-weight:700}
+  .sb-icons{letter-spacing:1px; font-size:12px; opacity:.85}
+  .appbar{display:flex; justify-content:space-between; align-items:center; padding:6px 18px 8px}
+  .brand{display:flex; align-items:center; gap:7px; font-size:18px; font-weight:800; letter-spacing:-.2px}
+  .brand .logo{
+    width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,var(--g),#0d9488);
+    display:flex; align-items:center; justify-content:center; font-size:16px; color:#fff;
+    box-shadow:0 6px 14px -6px rgba(22,163,74,.6);
+  }
+  .online{font-size:11.5px; color:#237a4c; background:#e4f5ea; padding:4px 9px; border-radius:20px; display:flex; align-items:center; gap:5px; font-weight:600}
+  .online i{width:7px; height:7px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+  .content{flex:1; overflow-y:auto; padding:2px 14px 10px; scrollbar-width:none}
+  .content::-webkit-scrollbar{display:none}
+  .tab{display:none; animation:fade .18s ease}
+  .tab.active{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+  /* общие карточки */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px 13px; margin-bottom:9px; box-shadow:0 8px 22px -18px rgba(16,32,26,.25)}
+  .card-t{font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); font-weight:700; margin-bottom:8px}
+  .muted{color:var(--muted)}
+  .small{font-size:12px}
+  .center{text-align:center}
+  .row{display:flex; align-items:center}
+  .between{justify-content:space-between}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .fld{display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--muted); font-weight:600}
+  .fld select, .fld input{
+    font:inherit; font-size:14px; font-weight:600; color:var(--ink);
+    background:#f6faf7; border:1px solid var(--line); border-radius:11px; padding:9px 10px; width:100%; outline:none;
+  }
+  .fld select:focus, .fld input:focus{border-color:#9fd9b4; box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+
+  /* вкладка 1 */
+  .hero{
+    display:flex; align-items:center; gap:12px; padding:11px 13px; border-radius:20px; margin-bottom:9px;
+    background:linear-gradient(135deg,#0f7a3d 0%, #16a34a 55%, #14b8a6 130%);
+    color:#fff; box-shadow:0 14px 26px -16px rgba(15,122,61,.7); position:relative; overflow:hidden;
+  }
+  .hero:after{content:"🐾"; position:absolute; right:-6px; bottom:-18px; font-size:96px; opacity:.12; transform:rotate(-18deg); z-index:0; pointer-events:none}
+  .hero > *{position:relative; z-index:1}
+  .avatar{width:52px; height:52px; border-radius:16px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); display:flex; align-items:center; justify-content:center; font-size:30px; flex:none}
+  .hname{font-size:20px; font-weight:800; letter-spacing:-.3px; line-height:1.1}
+  .hero .hsub{font-size:12.5px; font-weight:600; color:#eafff1; margin-top:2px}
+  .chip-ok{margin-left:auto; font-size:10.5px; font-weight:700; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); padding:4px 8px; border-radius:20px; white-space:nowrap}
+
+  .goal-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .goal-val{font-size:28px; font-weight:800; letter-spacing:-.8px; line-height:1.1}
+  .goal-val small{font-size:13px; font-weight:600; color:var(--muted); letter-spacing:0}
+  .ring{width:78px; height:78px; position:relative; flex:none}
+  .ring svg{transform:rotate(-90deg); display:block}
+  .ring .c-bg{stroke:#e9f1ec}
+  .ring .c-fg{stroke:url(#gring); stroke-linecap:round}
+  .ring span{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px}
+  .progress{height:9px; border-radius:9px; background:#e9f1ec; overflow:hidden; margin:10px 0 6px}
+  .progress i{display:block; height:100%; border-radius:9px; background:linear-gradient(90deg,var(--g),#34d399); transition:width .25s linear}
+  .progress.big{height:12px; margin-top:9px}
+
+  /* вкладка 2 — карта */
+  .walkhead{display:flex; justify-content:space-between; align-items:center; margin:2px 2px 8px}
+  .walkhead .card-t{margin:0; font-size:13px; color:var(--ink)}
+  .chip-live{font-size:11px; font-weight:700; color:#0369a1; background:#e0f2fe; padding:4px 9px; border-radius:20px}
+  .map{position:relative; border-radius:20px; overflow:hidden; border:1px solid var(--line); box-shadow:0 10px 24px -18px rgba(16,32,26,.35); margin-bottom:11px; background:#e8f1ea}
+  .map svg{display:block; width:100%; height:270px}
+  .scale{position:absolute; right:10px; bottom:9px; background:rgba(255,255,255,.86); border:1px solid var(--line); border-radius:7px; padding:2px 7px; font-size:10.5px; font-weight:700; color:#40544b}
+  .maplbl{font-size:9.5px; fill:#708a7c; font-weight:700; font-family:inherit}
+  .pin-sh{filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  .stats3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:11px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:15px; padding:10px 8px 8px; text-align:center; box-shadow:0 8px 22px -18px rgba(16,32,26,.25)}
+  .stat .sv{font-size:19px; font-weight:800; letter-spacing:-.4px; line-height:1.1}
+  .stat .sl{font-size:11px; color:var(--muted); margin-top:2px}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    border:0; border-radius:15px; padding:14px; font:inherit; font-size:15.5px; font-weight:800; cursor:pointer;
+    transition:transform .08s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.primary{background:linear-gradient(180deg,var(--g2),var(--g)); color:#fff; box-shadow:0 12px 22px -12px rgba(22,163,74,.75); margin-bottom:8px}
+  .btn.running{background:linear-gradient(180deg,#f97316,#ea580c); box-shadow:0 12px 22px -12px rgba(234,88,12,.7)}
+  .btn.ghost{background:#fff; border:1px solid var(--line); color:var(--ink); box-shadow:0 8px 22px -18px rgba(16,32,26,.3); margin-top:2px}
+
+  /* вкладка 3 — история */
+  .chart{display:flex; align-items:flex-end; gap:8px; height:118px; padding-top:6px; position:relative}
+  .bcol{flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; height:100%; justify-content:flex-end}
+  .btrack{width:100%; height:92px; display:flex; align-items:flex-end; position:relative}
+  .bar{width:100%; border-radius:7px 7px 5px 5px; background:linear-gradient(180deg,#34d399,var(--g)); min-height:4px; transition:height .4s ease}
+  .bar.low{background:linear-gradient(180deg,#fcd34d,#f59e0b)}
+  .bar.today{outline:2px solid rgba(22,163,74,.25); outline-offset:2px}
+  .bday{font-size:10.5px; color:var(--muted); font-weight:700}
+  .bday.today{color:var(--gd)}
+  .goal-line{position:absolute; left:0; right:0; border-top:1.5px dashed #94a3b8; z-index:2}
+  .goal-line span{position:absolute; left:0; top:-15px; font-size:9.5px; color:#64748b; font-weight:700; background:#fff; padding:0 3px; border-radius:4px}
+  .chip-green{font-size:11px; font-weight:700; background:#e4f5ea; color:#166534; padding:5px 9px; border-radius:20px; white-space:nowrap}
+  .hrow{display:flex; align-items:center; gap:10px; padding:10px 2px; border-top:1px solid var(--line)}
+  .hrow:first-child{border-top:0; padding-top:2px}
+  .hicon{width:36px; height:36px; border-radius:12px; background:#e8f6ee; color:var(--gd); display:flex; align-items:center; justify-content:center; font-size:17px; flex:none}
+  .hmain{flex:1; min-width:0}
+  .htitle{font-weight:700; font-size:13.5px}
+  .hsub{font-size:11.5px; color:var(--muted)}
+  .hdist{font-weight:800; font-size:14px; white-space:nowrap}
+  .hdist small{display:block; font-weight:600; font-size:10.5px; color:var(--muted); text-align:right}
+
+  /* нижнее меню */
+  .tabbar{
+    display:flex; background:rgba(255,255,255,.94); border-top:1px solid var(--line);
+    padding:7px 10px 4px; backdrop-filter:blur(8px); flex:none;
+  }
+  .tb{flex:1; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 0 3px; cursor:pointer; color:#84978d; font:inherit; font-size:10.5px; font-weight:700}
+  .tb .ic{font-size:20px; filter:grayscale(.7); opacity:.75; transition:transform .15s ease, filter .15s, opacity .15s}
+  .tb.on{color:var(--gd)}
+  .tb.on .ic{filter:none; opacity:1; transform:translateY(-1px) scale(1.08)}
+  .homebar{height:16px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.94); flex:none}
+  .homebar i{width:120px; height:4.5px; border-radius:4px; background:#13221b; opacity:.85}
+
+  #toast{
+    position:fixed; left:50%; bottom:40px; transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+    background:#0f1f18; color:#fff; padding:11px 16px; border-radius:13px; font-size:13.5px; font-weight:600;
+    box-shadow:0 16px 34px -14px rgba(0,0,0,.5); transition:all .25s ease; z-index:99; max-width:88vw; text-align:center;
+  }
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  @media (max-width:460px){
+    body{padding:0; background:var(--bg)}
+    .phone{width:100vw; height:100vh; border-radius:0; padding:0; box-shadow:none}
+    .screen{border-radius:0}
+    .caption{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="sb-icons">▂▄▆ 5G ▮</span></div>
+
+      <header class="appbar">
+        <div class="brand"><span class="logo">🐾</span> PawStep</div>
+        <div class="online"><i></i> Ошейник на связи</div>
+      </header>
+
+      <main class="content">
+
+        <!-- ВКЛАДКА 1: ПИТОМЕЦ -->
+        <section class="tab active" id="tab-pet">
+          <div class="hero">
+            <div class="avatar">🐕</div>
+            <div>
+              <div class="hname">Рекс</div>
+              <div class="hsub" id="heroSub">Лабрадор-ретривер · 4 года · 28 кг</div>
+            </div>
+            <span class="chip-ok">Под наблюдением</span>
+          </div>
+
+          <div class="card">
+            <div class="card-t">Питомец</div>
+            <label class="fld"><span>Порода</span>
+              <select id="breedSel">
+                <option>Лабрадор-ретривер</option>
+                <option>Немецкая овчарка</option>
+                <option>Корги</option>
+                <option>Мопс</option>
+                <option>Такса</option>
+                <option>Йоркширский терьер</option>
+                <option>Другая порода</option>
+              </select>
+            </label>
+            <div class="grid2" style="margin-top:9px">
+              <label class="fld"><span>Вес, кг</span><input type="number" id="wInp" value="28"></label>
+              <label class="fld"><span>Возраст</span><input type="text" id="aInp" value="4 года"></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="goal-top">
+              <div>
+                <div class="card-t" style="margin-bottom:4px">Цель после операции</div>
+                <div class="goal-val">400 <small>м в день</small></div>
+                <div class="muted small">Назначил ветеринар · курс 14 дней</div>
+              </div>
+              <div class="ring">
+                <svg width="78" height="78" viewBox="0 0 78 78">
+                  <defs>
+                    <linearGradient id="gring" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14b8a6"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="c-bg" cx="39" cy="39" r="31" fill="none" stroke-width="8"/>
+                  <circle class="c-fg" cx="39" cy="39" r="31" fill="none" stroke-width="8" stroke-dasharray="194.8" stroke-dashoffset="39"/>
+                </svg>
+                <span>80%</span>
+              </div>
+            </div>
+            <div class="progress"><i style="width:80%"></i></div>
+            <div class="row between muted small"><span>Сегодня: 320 м</span><span>Осталось 80 м</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-t">Рекомендация</div>
+            <p class="muted" id="tip" style="margin:0">Лабрадору нужно 60–90 минут активности в день. После операции — короткие прогулки по ровной поверхности.</p>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 2: ПРОГУЛКА / КАРТА -->
+        <section class="tab" id="tab-walk">
+          <div class="walkhead">
+            <div class="card-t">Прогулка · сегодня</div>
+            <span class="chip-live">GPS · демо</span>
+          </div>
+
+          <div class="map">
+            <svg viewBox="0 0 360 288" preserveAspectRatio="xMidYMid slice" id="mapSvg" aria-label="Карта прогулки">
+              <rect width="360" height="288" fill="#e9f2eb"/>
+              <!-- park -->
+              <path d="M0 168 Q 90 128 170 172 T 360 148 L360 288 L0 288 Z" fill="#d2e9d5"/>
+              <!-- pond -->
+              <ellipse cx="305" cy="222" rx="82" ry="40" fill="#c9e2f5"/>
+              <ellipse cx="305" cy="222" rx="70" ry="31" fill="#d6ebf9"/>
+              <!-- buildings -->
+              <g fill="#dbe6dd">
+                <rect x="105" y="74" width="44" height="26" rx="4"/>
+                <rect x="158" y="64" width="34" height="30" rx="4"/>
+                <rect x="252" y="52" width="44" height="28" rx="4"/>
+                <rect x="74" y="112" width="30" height="22" rx="4"/>
+                <rect x="200" y="106" width="45" height="24" rx="4"/>
+                <rect x="28" y="252" width="52" height="24" rx="4"/>
+              </g>
+              <!-- streets -->
+              <g stroke="#ffffff" stroke-width="15" fill="none" stroke-linecap="round">
+                <path d="M-10 60 L370 34"/>
+                <path d="M36 -10 L92 298"/>
+                <path d="M222 -10 L172 298"/>
+                <path d="M-10 246 L370 258"/>
+              </g>
+              <g stroke="#d7e2da" stroke-width="1.6" fill="none" stroke-dasharray="7 8">
+                <path d="M-10 60 L370 34"/>
+                <path d="M36 -10 L92 298"/>
+                <path d="M222 -10 L172 298"/>
+                <path d="M-10 246 L370 258"/>
+              </g>
+              <!-- labels -->
+              <text class="maplbl" x="14" y="50">ул. Ленина</text>
+              <text class="maplbl" x="96" y="150" transform="rotate(80 96 150)">Зелёный пр-д</text>
+              <text class="maplbl" x="228" y="262">Парк «Сосновый»</text>
+              <text class="maplbl" x="268" y="226">пруд</text>
+              <!-- route -->
+              <path id="routePath" d="M52 232 C 72 200, 110 214, 132 188 S 168 152, 200 164 S 240 128, 268 112 S 300 80, 286 52"
+                    fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+              <!-- start -->
+              <circle cx="52" cy="232" r="6.5" fill="#fff" stroke="#16a34a" stroke-width="4"/>
+              <!-- end pin -->
+              <g class="pin-sh" transform="translate(286 52)">
+                <path d="M0 0 C -10 -14 -14 -20 -14 -27 A14 14 0 1 1 14 -27 C 14 -20 10 -14 0 0 Z" fill="#ef4444"/>
+                <circle cx="0" cy="-27" r="5" fill="#fff"/>
+              </g>
+              <!-- walker -->
+              <circle id="walker" r="7.5" fill="#16a34a" stroke="#ffffff" stroke-width="3.2"/>
+            </svg>
+            <div class="scale">50 м</div>
+          </div>
+
+          <div class="stats3">
+            <div class="stat"><div class="sv" id="wDist">320</div><div class="sl">метров</div></div>
+            <div class="stat"><div class="sv" id="wTime">18:40</div><div class="sl">время</div></div>
+            <div class="stat"><div class="sv" id="wPace">0.3</div><div class="sl">м/с</div></div>
+          </div>
+
+          <div class="card" style="padding:12px 14px">
+            <div class="row between"><span class="muted small">Цель 400 м</span><b id="goalPct">80%</b></div>
+            <div class="progress big"><i id="goalBar" style="width:80%"></i></div>
+          </div>
+
+          <button class="btn primary" id="walkBtn">▶ Начать прогулку</button>
+          <div class="muted small center" style="margin-top:4px">Маршрут и метраж — демо-данные; в приложении приходят с ошейника</div>
+        </section>
+
+        <!-- ВКЛАДКА 3: ИСТОРИЯ -->
+        <section class="tab" id="tab-history">
+          <div class="card">
+            <div class="row between">
+              <div>
+                <div class="card-t" style="margin-bottom:2px">За неделю</div>
+                <div class="goal-val">2 690 <small>м</small></div>
+              </div>
+              <span class="chip-green">🔥 6 дней подряд</span>
+            </div>
+            <div class="chart" id="chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-t">История прогулок</div>
+            <div id="hlist"></div>
+          </div>
+
+          <button class="btn ghost" id="vetBtn">📄 Отчёт для ветеринара</button>
+        </section>
+
+      </main>
+
+      <nav class="tabbar">
+        <button class="tb on" data-tab="pet"><span class="ic">🐾</span>Питомец</button>
+        <button class="tb" data-tab="walk"><span class="ic">🗺️</span>Прогулка</button>
+        <button class="tb" data-tab="history"><span class="ic">📊</span>История</button>
+      </nav>
+      <div class="homebar"><i></i></div>
+    </div>
+  </div>
+  <div class="caption"><b>PawStep</b> — интерактивное демо для GPS-ошейника. Переключай вкладки внизу, нажми «Начать прогулку».</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Вкладки ---------- */
+  var tabs = document.querySelectorAll('.tb');
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+      var el = document.getElementById('tab-' + b.dataset.tab);
+      if (el) el.classList.add('active');
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTm = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTm);
+    toastTm = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------- Породы ---------- */
+  var TIPS = {
+    'Лабрадор-ретривер':'Лабрадору нужно 60–90 минут активности в день. После операции — короткие прогулки по ровной поверхности.',
+    'Немецкая овчарка':'Овчарке нужны длительные прогулки и нагрузка для ума. На реабилитации — 10–15 минут и постепенный рост дистанции.',
+    'Корги':'Корги — активная пастушья собака. Избегайте прыжков и длинных пробежек, особенно после операции.',
+    'Мопс':'Мопсам противопоказаны длинные прогулки в жару. После операции — дробные выходы по 10–15 минут.',
+    'Такса':'Таксам нельзя прыгать и бегать по лестницам — берегите спину. На реабилитации — ровный темп и короткие дистанции.',
+    'Йоркширский терьер':'Маленькие породы быстро устают: 20–30 минут в день достаточно. После операции — по 5–10 минут.',
+    'Другая порода':'Следуйте рекомендациям ветеринара по длительности и дистанции прогулок, увеличивайте нагрузку постепенно.'
+  };
+  var breedSel = document.getElementById('breedSel');
+  var heroSub = document.getElementById('heroSub');
+  var tip = document.getElementById('tip');
+  var wInp = document.getElementById('wInp');
+  var aInp = document.getElementById('aInp');
+
+  function updatePet(){
+    var breed = breedSel.value;
+    heroSub.textContent = breed + ' · ' + aInp.value + ' · ' + wInp.value + ' кг';
+    tip.textContent = TIPS[breed] || TIPS['Другая порода'];
+  }
+  breedSel.addEventListener('change', function(){
+    updatePet();
+    toast('Порода: ' + breedSel.value + ' — рекомендация обновлена');
+  });
+  wInp.addEventListener('input', updatePet);
+  aInp.addEventListener('input', updatePet);
+
+  /* ---------- Карта / симуляция прогулки ---------- */
+  var route = document.getElementById('routePath');
+  var walker = document.getElementById('walker');
+  var total = route.getTotalLength();
+  var GOAL = 400;          // цель, м
+  var FULL = 320;          // сегодняшняя прогулка, м
+  var FULL_SEC = 1120;     // 18:40
+
+  var wDist = document.getElementById('wDist');
+  var wTime = document.getElementById('wTime');
+  var wPace = document.getElementById('wPace');
+  var goalPct = document.getElementById('goalPct');
+  var goalBar = document.getElementById('goalBar');
+  var walkBtn = document.getElementById('walkBtn');
+
+  function fmtTime(sec){
+    sec = Math.round(sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function setProgress(t){
+    var pt = route.getPointAtLength(total * t);
+    walker.setAttribute('cx', pt.x);
+    walker.setAttribute('cy', pt.y);
+    var d = Math.round(FULL * t);
+    wDist.textContent = d;
+    wTime.textContent = fmtTime(FULL_SEC * t);
+    wPace.textContent = t > 0 ? (FULL / FULL_SEC).toFixed(1) : '0.0';
+    var pct = Math.round(Math.min(100, d / GOAL * 100));
+    goalPct.textContent = pct + '%';
+    goalBar.style.width = pct + '%';
+  }
+  setProgress(1);
+
+  var anim = false, t0 = 0, raf = null, DUR = 9000, lastT = 1;
+  function stopAnim(completed){
+    if (raf) cancelAnimationFrame(raf);
+    raf = null; anim = false;
+    walkBtn.classList.remove('running');
+    walkBtn.textContent = '▶ Начать прогулку';
+    if (completed) toast('🎉 Прогулка завершена: ' + FULL + ' м из ' + GOAL + ' м');
+    else toast('Прогулка сохранена в историю: ' + Math.round(FULL * lastT) + ' м');
+  }
+  function frame(ts){
+    if (!t0) t0 = ts;
+    var t = Math.min(1, (ts - t0) / DUR);
+    lastT = t;
+    setProgress(t);
+    if (t < 1) raf = requestAnimationFrame(frame);
+    else stopAnim(true);
+  }
+  walkBtn.addEventListener('click', function(){
+    if (anim) { stopAnim(false); return; }
+    t0 = 0; lastT = 0;
+    setProgress(0);
+    anim = true;
+    walkBtn.classList.add('running');
+    walkBtn.textContent = '⏹ Завершить прогулку';
+    raf = requestAnimationFrame(frame);
+  });
+
+  /* ---------- История ---------- */
+  var days = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  var vals = [380, 410, 350, 420, 390, 420, 320];
+  var MAX = 450;
+  var chart = document.getElementById('chart');
+  var html = '';
+  days.forEach(function(d, i){
+    var h = Math.round(vals[i] / MAX * 100);
+    var cls = 'bar' + (vals[i] < 400 ? ' low' : '') + (i === days.length - 1 ? ' today' : '');
+    html += '<div class="bcol">' +
+              '<div class="btrack"><div class="' + cls + '" style="height:' + h + '%" title="' + vals[i] + ' м"></div></div>' +
+              '<div class="bday' + (i === days.length - 1 ? ' today' : '') + '">' + d + '</div>' +
+            '</div>';
+  });
+  html += '<div class="goal-line" style="bottom:' + (100 - Math.round(400 / MAX * 100)) + '%"><span>цель 400</span></div>';
+  chart.insertAdjacentHTML('afterbegin', html);
+
+  var HISTORY = [
+    { ic:'🐾', title:'Сегодня, 08:12', sub:'Парк «Сосновый» · 18 мин', d:320, t:'18:40' },
+    { ic:'🐾', title:'Вчера, 19:05', sub:'ул. Ленина · 24 мин', d:420, t:'24:10' },
+    { ic:'🐾', title:'Вчера, 08:03', sub:'Зелёный пр-д · 21 мин', d:390, t:'21:35' },
+    { ic:'🐾', title:'15 дек, 18:40', sub:'Парк «Сосновый» · 20 мин', d:350, t:'19:50' },
+    { ic:'🐾', title:'14 дек, 08:15', sub:'ул. Ленина · 23 мин', d:410, t:'23:05' },
+    { ic:'🐾', title:'13 дек, 19:10', sub:'Парк «Сосновый» · 21 мин', d:380, t:'21:20' }
+  ];
+  var hlist = document.getElementById('hlist');
+  hlist.innerHTML = HISTORY.map(function(h){
+    return '<div class="hrow">' +
+      '<div class="hicon">' + h.ic + '</div>' +
+      '<div class="hmain"><div class="htitle">' + h.title + '</div><div class="hsub">' + h.sub + '</div></div>' +
+      '<div class="hdist">' + h.d + ' м<small>' + h.t + '</small></div>' +
+    '</div>';
+  }).join('');
+
+  document.getElementById('vetBtn').addEventListener('click', function(){
+    toast('Отчёт для ветеринара сформирован (демо)');
+  });
+})();
+</script>
+</body>
+</html>
