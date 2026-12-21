@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ОБЪЁМ — архитектурное бюро полного цикла · Москва</title>
+  <meta name="description" content="ОБЪЁМ — архитектурное бюро полного цикла. Реставрация, реконструкция, новое строительство и интерьеры. Проектируем новую жизнь существующих зданий.">
+  <meta name="theme-color" content="#141413">
+  <meta property="og:title" content="ОБЪЁМ — новая жизнь существующих зданий">
+  <meta property="og:description" content="Архитектурное бюро полного цикла: реставрация, реконструкция, интерьеры, BIM.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23EFECE5' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23C65B3B'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/unbounded-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-01.jpg" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Прелоадер -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__top">
+      <span class="loader__brand">ОБЪЁМ<i>*</i></span>
+      <span class="loader__note">Архитектурное бюро · Москва</span>
+    </div>
+    <div class="loader__bottom">
+      <span class="loader__word">Re-Architecture</span>
+      <span class="loader__count" data-loader-count>00</span>
+    </div>
+    <div class="loader__line"><span data-loader-line></span></div>
+  </div>
+
+  <!-- Курсор (только для устройств с мышью) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">Смотреть</span></div>
+
+  <!-- Шапка -->
+  <header class="header" data-header>
+    <div class="header__inner">
+      <a class="logo" href="#top" aria-label="ОБЪЁМ — на главную">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">ОБЪЁМ</span>
+        <span class="logo__sub">architects</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#expertise">Экспертиза</a>
+        <a href="#about">Бюро</a>
+        <a href="#journal">Журнал</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+74951202408">+7 495 120-24-08</a>
+        <a class="btn btn--outline-light header__cta" href="#contact">Обсудить проект <span class="arr">↗</span></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+          <span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+          <span class="burger__text">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="menu" id="mobile-menu" aria-hidden="true">
+    <div class="menu__top">
+      <span class="logo logo--light"><span class="logo__mark" aria-hidden="true"></span><span class="logo__text">ОБЪЁМ</span></span>
+      <button class="menu__close" type="button" aria-label="Закрыть меню" data-menu-close>
+        <span>Закрыть</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="menu__nav" aria-label="Мобильная навигация">
+      <a href="#projects" data-menu-link><span>01</span>Проекты</a>
+      <a href="#expertise" data-menu-link><span>02</span>Экспертиза</a>
+      <a href="#about" data-menu-link><span>03</span>Бюро</a>
+      <a href="#journal" data-menu-link><span>04</span>Журнал</a>
+      <a href="#contact" data-menu-link><span>05</span>Контакты</a>
+    </nav>
+    <div class="menu__foot">
+      <div>
+        <span class="label">Студия</span>
+        <p>Москва, Большая Дмитровка, 9/1</p>
+      </div>
+      <div>
+        <span class="label">Связь</span>
+        <a href="mailto:hello@obem-arch.ru">hello@obem-arch.ru</a>
+        <a href="tel:+74951202408">+7 495 120-24-08</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-label="Главный экран" data-hero>
+      <div class="hero__slides" aria-hidden="true">
+        <figure class="hero__slide is-active" data-title="Культурный центр «Волна»" data-meta="Общественное пространство · Москва · 2026">
+          <img src="assets/img/hero-01.jpg" alt="Плавные линии фасада культурного центра «Волна»" fetchpriority="high">
+        </figure>
+        <figure class="hero__slide" data-title="Квартал «Северный»" data-meta="Реновация квартала · Санкт-Петербург · 2025">
+          <img src="assets/img/hero-02.jpg" alt="Современный объём делового квартала «Северный»" loading="lazy">
+        </figure>
+        <figure class="hero__slide" data-title="Резиденция «Сосны»" data-meta="Частная архитектура · Подмосковье · 2026">
+          <img src="assets/img/hero-03.jpg" alt="Загородная резиденция «Сосны» среди деревьев вечером" loading="lazy">
+        </figure>
+        <figure class="hero__slide" data-title="Павильон «Сад»" data-meta="Общественное пространство · Казань · 2024">
+          <img src="assets/img/hero-04.jpg" alt="Стеклянный павильон «Сад» с террасой и бассейном" loading="lazy">
+        </figure>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <div class="hero__top">
+          <p class="hero__eyebrow"><span class="dot"></span>Архитектурное бюро полного цикла · Москва · с 2008 года</p>
+          <div class="hero__badge" aria-hidden="true">
+            <span>18</span>
+            <small>лет<br>практики</small>
+          </div>
+        </div>
+
+        <h1 class="hero__title" aria-label="Новая жизнь существующих зданий">
+          <span class="line"><span style="--i:0">Новая жизнь</span></span>
+          <span class="line"><span style="--i:1">существующих</span></span>
+          <span class="line"><span style="--i:2">зданий</span></span>
+        </h1>
+
+        <div class="hero__foot">
+          <p class="hero__lead">Реставрируем, реконструируем и проектируем пространства, в которых история здания продолжается новыми сценариями.</p>
+
+          <div class="hero__controls">
+            <div class="hero__caption" aria-live="polite">
+              <span class="hero__index"><b data-hero-index>01</b> / 04</span>
+              <div class="hero__caption-text">
+                <strong data-hero-title>Культурный центр «Волна»</strong>
+                <span data-hero-meta>Общественное пространство · Москва · 2026</span>
+              </div>
+            </div>
+            <div class="hero__pager">
+              <button class="hero__arrow" type="button" data-hero-prev aria-label="Предыдущий слайд">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <div class="hero__bars" role="tablist" aria-label="Слайды главного экрана">
+                <button class="hero__bar is-active" type="button" data-hero-dot="0" role="tab" aria-label="Слайд 1" aria-selected="true"></button>
+                <button class="hero__bar" type="button" data-hero-dot="1" role="tab" aria-label="Слайд 2" aria-selected="false"></button>
+                <button class="hero__bar" type="button" data-hero-dot="2" role="tab" aria-label="Слайд 3" aria-selected="false"></button>
+                <button class="hero__bar" type="button" data-hero-dot="3" role="tab" aria-label="Слайд 4" aria-selected="false"></button>
+              </div>
+              <button class="hero__arrow" type="button" data-hero-next aria-label="Следующий слайд">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a class="hero__scroll" href="#manifesto" aria-label="Прокрутить вниз">
+          <span>Листайте</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Реставрация</span><i>✦</i><span>Реконструкция</span><i>✦</i><span>Новое строительство</span><i>✦</i><span>Интерьеры</span><i>✦</i><span>BIM</span><i>✦</i><span>Авторский надзор</span><i>✦</i>
+        </div>
+        <div class="marquee__group">
+          <span>Реставрация</span><i>✦</i><span>Реконструкция</span><i>✦</i><span>Новое строительство</span><i>✦</i><span>Интерьеры</span><i>✦</i><span>BIM</span><i>✦</i><span>Авторский надзор</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01. Манифест -->
+    <section class="section manifesto" id="manifesto">
+      <div class="container">
+        <div class="section-top reveal">
+          <span class="label">(01) Манифест</span>
+          <span class="section-top__note">Re-Architecture</span>
+        </div>
+
+        <h2 class="manifesto__title" data-split>
+          <span class="line"><span>Мы не сносим.</span></span>
+          <span class="line"><span>Мы <em>переосмысляем.</em></span></span>
+        </h2>
+
+        <div class="manifesto__grid">
+          <div class="manifesto__text reveal">
+            <p>У каждого здания уже есть характер, конструкция и история. Наша работа — услышать их и найти форму, в которой старое и новое начинают работать вместе: для города, для владельца и для людей, которые приходят сюда каждый день.</p>
+            <p>Реставрируем, надстраиваем, меняем функцию и проектируем интерьеры. Ведём проект от первого обследования до передачи ключей — одной командой.</p>
+            <a class="link-arrow" href="#about">О бюро <span>↗</span></a>
+          </div>
+
+          <div class="stats">
+            <div class="stat reveal">
+              <span class="stat__num" data-count="18">18</span>
+              <span class="stat__label">лет практики</span>
+            </div>
+            <div class="stat reveal" style="--d:.08s">
+              <span class="stat__num" data-count="118">118</span>
+              <span class="stat__label">реализованных проектов</span>
+            </div>
+            <div class="stat reveal" style="--d:.16s">
+              <span class="stat__num" data-count="14">14</span>
+              <span class="stat__label">городов</span>
+            </div>
+            <div class="stat reveal" style="--d:.24s">
+              <span class="stat__num" data-count="42">42</span>
+              <span class="stat__label">человека в команде</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Проекты -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section-top reveal">
+          <span class="label">(02) Проекты</span>
+          <span class="section-top__note">Избранное · 2024–2026</span>
+        </div>
+
+        <div class="projects__head reveal">
+          <h2 class="section-title">Избранные проекты</h2>
+          <div class="projects__filters" role="group" aria-label="Фильтр проектов">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter" type="button" data-filter="Реставрация" aria-pressed="false">Реставрация</button>
+            <button class="filter" type="button" data-filter="Общественные" aria-pressed="false">Общественные</button>
+            <button class="filter" type="button" data-filter="Интерьеры" aria-pressed="false">Интерьеры</button>
+            <button class="filter" type="button" data-filter="Частные" aria-pressed="false">Частные</button>
+          </div>
+        </div>
+
+        <div class="projects__grid" data-projects-grid>
+
+          <article class="project project--lg reveal" data-categories="Частные" data-project="sosny">
+            <button class="project__media" type="button" data-project-open aria-label="Открыть проект Резиденция «Сосны»">
+              <img src="assets/img/proj-mansion.jpg" alt="Резиденция «Сосны»: загородный дом с тёплым светом в окнах" loading="lazy" decoding="async">
+              <span class="project__num">01</span>
+              <span class="project__view">Смотреть <span>↗</span></span>
+            </button>
+            <div class="project__info">
+              <div>
+                <h3>Резиденция «Сосны»</h3>
+                <p>Частная архитектура · Подмосковье</p>
+              </div>
+              <span class="project__type">2026</span>
+            </div>
+          </article>
+
+          <article class="project project--md project--offset reveal" data-categories="Общественные|Реставрация" data-project="gallery">
+            <button class="project__media" type="button" data-project-open aria-label="Открыть проект Галерея «12»">
+              <img src="assets/img/proj-gallery.jpg" alt="Галерея «12»: белые арочные своды выставочного пространства" loading="lazy" decoding="async">
+              <span class="project__num">02</span>
+              <span class="project__view">Смотреть <span>↗</span></span>
+            </button>
+            <div class="project__info">
+              <div>
+                <h3>Галерея «12»</h3>
+                <p>Общественное пространство · Казань</p>
+              </div>
+              <span class="project__type">2025</span>
+            </div>
+          </article>
+
+          <article class="project project--sm reveal" data-categories="Реставрация|Общественные" data-project="quarter">
+            <button class="project__media" type="button" data-project-open aria-label="Открыть проект Квартал «Северный»">
+              <img src="assets/img/proj-quarter.jpg" alt="Квартал «Северный»: современный объём на фоне неба" loading="lazy" decoding="async">
+              <span class="project__num">03</span>
+              <span class="project__view">Смотреть <span>↗</span></span>
+            </button>
+            <div class="project__info">
+              <div>
+                <h3>Квартал «Северный»</h3>
+                <p>Реновация квартала · Санкт-Петербург</p>
+              </div>
+              <span class="project__type">2025</span>
+            </div>
+          </article>
+
+          <article class="project project--sm reveal" style="--d:.08s" data-categories="Интерьеры" data-project="line">
+            <button class="project__media" type="button" data-project-open aria-label="Открыть проект Офис «Линия»">
+              <img src="assets/img/proj-office.jpg" alt="Офис «Линия»: переговорная с панорамными окнами и тёплым деревом" loading="lazy" decoding="async">
+              <span class="project__num">04</span>
+              <span class="project__view">Смотреть <span>↗</span></span>
+            </button>
+            <div class="project__info">
+              <div>
+                <h3>Офис «Линия»</h3>
+                <p>Интерьер штаб-квартиры · Москва</p>
+              </div>
+              <span class="project__type">2025</span>
+            </div>
+          </article>
+
+          <article class="project project--sm reveal" style="--d:.16s" data-categories="Общественные" data-project="pavilion">
+            <button class="project__media" type="button" data-project-open aria-label="Открыть проект Павильон «Сад»">
+              <img src="assets/img/proj-pavilion.jpg" alt="Павильон «Сад»: стеклянный объём с террасой у воды" loading="lazy" decoding="async">
+              <span class="project__num">05</span>
+              <span class="project__view">Смотреть <span>↗</span></span>
+            </button>
+            <div class="project__info">
+              <div>
+                <h3>Павильон «Сад»</h3>
+                <p>Общественное пространство · Казань</p>
+              </div>
+              <span class="project__type">2024</span>
+            </div>
+          </article>
+
+          <article class="project project--wide reveal" data-categories="Общественные" data-project="volna">
+            <button class="project__media" type="button" data-project-open aria-label="Открыть проект Культурный центр «Волна»">
+              <img src="assets/img/proj-volna.jpg" alt="Культурный центр «Волна»: плавные линии фасада на фоне неба" loading="lazy" decoding="async">
+              <span class="project__num">06</span>
+              <span class="project__view">Смотреть <span>↗</span></span>
+            </button>
+            <div class="project__info">
+              <div>
+                <h3>Культурный центр «Волна»</h3>
+                <p>Общественное пространство · Москва</p>
+              </div>
+              <span class="project__type">2026</span>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="projects__empty" data-projects-empty hidden>В этой категории пока нет проектов.</p>
+
+        <div class="projects__all reveal">
+          <button class="btn btn--dark" type="button" data-filter-reset>Показать все проекты <span class="arr">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Экспертиза -->
+    <section class="section section--dark expertise" id="expertise">
+      <div class="container">
+        <div class="section-top reveal">
+          <span class="label label--accent">(03) Экспертиза</span>
+          <span class="section-top__note">Полный цикл</span>
+        </div>
+
+        <div class="expertise__layout">
+          <div class="expertise__content">
+            <h2 class="section-title reveal">Полный цикл работ над зданием</h2>
+            <p class="expertise__lead reveal">От первого обследования и концепции до авторского надзора и открытия. Собираем команду под задачу и отвечаем за результат на каждом этапе.</p>
+
+            <div class="accordion" data-accordion>
+              <div class="accordion__item is-open" data-accordion-item data-visual="0">
+                <button class="accordion__head" type="button" aria-expanded="true">
+                  <span class="accordion__num">01</span>
+                  <span class="accordion__title">Реставрация и приспособление</span>
+                  <span class="accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="accordion__panel">
+                  <div class="accordion__inner">
+                    <p>Возвращаем историческим зданиям новую функцию, сохраняя подлинные конструкции и детали. Проводим историко-культурную экспертизу, готовим проект приспособления и сопровождаем согласования.</p>
+                    <ul class="tags"><li>Особняки</li><li>Доходные дома</li><li>Промышленные корпуса</li></ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item" data-accordion-item data-visual="1">
+                <button class="accordion__head" type="button" aria-expanded="false">
+                  <span class="accordion__num">02</span>
+                  <span class="accordion__title">Архитектурное проектирование</span>
+                  <span class="accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="accordion__panel">
+                  <div class="accordion__inner">
+                    <p>Проектируем новое строительство, реконструкцию и надстройки. Разрабатываем концепцию, стадию «П» и рабочую документацию, помогаем с экономикой и выбором технологий.</p>
+                    <ul class="tags"><li>Концепция</li><li>Стадия П</li><li>Рабочая документация</li></ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item" data-accordion-item data-visual="2">
+                <button class="accordion__head" type="button" aria-expanded="false">
+                  <span class="accordion__num">03</span>
+                  <span class="accordion__title">Интерьеры и общественные пространства</span>
+                  <span class="accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="accordion__panel">
+                  <div class="accordion__inner">
+                    <p>Продумываем сценарии жизни: планировки, материалы, свет и мебель. Интерьер продолжает архитектуру, а не спорит с ней, и остаётся удобным через годы.</p>
+                    <ul class="tags"><li>Офисы</li><li>Общественные зоны</li><li>Частные интерьеры</li></ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item" data-accordion-item data-visual="3">
+                <button class="accordion__head" type="button" aria-expanded="false">
+                  <span class="accordion__num">04</span>
+                  <span class="accordion__title">BIM и цифровые модели</span>
+                  <span class="accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="accordion__panel">
+                  <div class="accordion__inner">
+                    <p>Сканируем существующие здания в 3D, собираем единую BIM-модель и координируем разделы. Это снижает число коллизий на площадке и делает бюджет предсказуемым.</p>
+                    <ul class="tags"><li>3D-сканирование</li><li>BIM-модель</li><li>Координация разделов</li></ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item" data-accordion-item data-visual="4">
+                <button class="accordion__head" type="button" aria-expanded="false">
+                  <span class="accordion__num">05</span>
+                  <span class="accordion__title">Авторский надзор и реализация</span>
+                  <span class="accordion__icon" aria-hidden="true"></span>
+                </button>
+                <div class="accordion__panel">
+                  <div class="accordion__inner">
+                    <p>Сопровождаем стройку до открытия: проверяем соответствие проекту, помогаем принимать решения на площадке и контролируем качество ключевых узлов.</p>
+                    <ul class="tags"><li>График работ</li><li>Надзор</li><li>Приёмка</li></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="expertise__visual" aria-hidden="true">
+            <div class="expertise__frame">
+              <figure class="is-active" data-visual-item><img src="assets/img/proj-gallery.jpg" alt=""></figure>
+              <figure data-visual-item><img src="assets/img/hero-02.jpg" alt=""></figure>
+              <figure data-visual-item><img src="assets/img/proj-office.jpg" alt=""></figure>
+              <figure data-visual-item><img src="assets/img/proj-facade.jpg" alt=""></figure>
+              <figure data-visual-item><img src="assets/img/proj-pavilion.jpg" alt=""></figure>
+            </div>
+            <div class="expertise__caption">
+              <span class="label label--accent">Проект</span>
+              <span data-visual-caption>Галерея «12» · Казань</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Бюро -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-top reveal">
+          <span class="label">(04) Бюро</span>
+          <span class="section-top__note">Москва · с 2008 года</span>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__media reveal">
+            <figure class="about__image">
+              <img src="assets/img/studio.jpg" alt="Светлая студия архитектурного бюро: стеклянные перегородки и стол для работы" loading="lazy" decoding="async">
+            </figure>
+            <div class="about__badge">
+              <span>18</span>
+              <p>лет<br>практики</p>
+            </div>
+            <p class="about__caption">Студия ОБЪЁМ · Москва, Большая Дмитровка</p>
+          </div>
+
+          <div class="about__content">
+            <h2 class="section-title reveal">Одна команда<br>на всех этапах</h2>
+            <div class="about__text reveal">
+              <p>ОБЪЁМ — архитектурное бюро полного цикла. В команде 42 человека: архитекторы, реставраторы, интерьерные дизайнеры, инженеры и руководители проектов.</p>
+              <p>Мы верим, что лучшее решение часто уже есть в самом здании — в его конструкции, пропорциях и свете. Наша задача — заметить это и аккуратно продолжить.</p>
+            </div>
+
+            <div class="steps">
+              <div class="step reveal">
+                <span class="step__num">01</span>
+                <div class="step__body">
+                  <h3>Исследуем</h3>
+                  <p>Обследуем участок и здание, изучаем архивные планы, конструкции и среду.</p>
+                </div>
+              </div>
+              <div class="step reveal" style="--d:.06s">
+                <span class="step__num">02</span>
+                <div class="step__body">
+                  <h3>Проектируем</h3>
+                  <p>Собираем концепцию, проверяем экономику и готовим проектную документацию.</p>
+                </div>
+              </div>
+              <div class="step reveal" style="--d:.12s">
+                <span class="step__num">03</span>
+                <div class="step__body">
+                  <h3>Реализуем</h3>
+                  <p>Ведём авторский надзор, координируем подрядчиков и остаёмся на связи до открытия.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about__sign reveal">
+              <span class="about__sign-mark" aria-hidden="true">АВ</span>
+              <div>
+                <strong>Анна Волкова</strong>
+                <span>сооснователь и главный архитектор бюро</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзыв -->
+    <section class="quote-section" aria-label="Отзывы клиентов">
+      <div class="container">
+        <div class="quote-section__top">
+          <span class="label">(Отзывы)</span>
+          <div class="quote-section__nav">
+            <button class="round-btn" type="button" data-quote-prev aria-label="Предыдущий отзыв">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="round-btn" type="button" data-quote-next aria-label="Следующий отзыв">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="quotes" data-quotes>
+          <blockquote class="quote is-active" data-quote>
+            <p>«Бюро сумело услышать здание и предложить решение, которое сохранило его характер и вернуло ему экономический смысл. Мы получили не просто проект, а готовый сценарий новой жизни».</p>
+            <footer>
+              <span class="quote__avatar" aria-hidden="true">МЛ</span>
+              <div>
+                <strong>Мария Левина</strong>
+                <span>директор по развитию, девелопер «Контур»</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote" data-quote>
+            <p>«Редкий случай, когда архитектура, сроки и бюджет сходятся без компромиссов. Команда взяла на себя координацию всех разделов и провела проект от обследования до открытия».</p>
+            <footer>
+              <span class="quote__avatar" aria-hidden="true">АГ</span>
+              <div>
+                <strong>Алексей Гордеев</strong>
+                <span>управляющий партнёр, фонд «Практика»</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+
+        <div class="quotes__dots" role="tablist" aria-label="Отзывы">
+          <button class="is-active" type="button" data-quote-dot="0" aria-label="Отзыв 1" aria-selected="true"></button>
+          <button type="button" data-quote-dot="1" aria-label="Отзыв 2" aria-selected="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Журнал -->
+    <section class="section journal" id="journal">
+      <div class="container">
+        <div class="section-top reveal">
+          <span class="label">(05) Журнал</span>
+          <span class="section-top__note">Заметки бюро</span>
+        </div>
+
+        <div class="journal__head reveal">
+          <h2 class="section-title">Заметки и события</h2>
+          <a class="link-arrow" href="#journal">Все материалы <span>↗</span></a>
+        </div>
+
+        <div class="journal__grid">
+          <article class="post reveal">
+            <div class="post__media">
+              <img src="assets/img/proj-gallery.jpg" alt="Арочные своды галереи «12»" loading="lazy" decoding="async">
+            </div>
+            <div class="post__meta"><span>Практика</span><span>12 ноября 2026</span></div>
+            <h3>Что такое адаптивное повторное использование</h3>
+            <p>Почему вторая жизнь здания часто выгоднее сноса — и с чего начинается проект приспособления.</p>
+            <span class="post__time">5 мин чтения</span>
+          </article>
+
+          <article class="post reveal" style="--d:.08s">
+            <div class="post__media">
+              <img src="assets/img/studio.jpg" alt="Стол архитектора в студии бюро" loading="lazy" decoding="async">
+            </div>
+            <div class="post__meta"><span>Бюро</span><span>28 октября 2026</span></div>
+            <h3>Как мы работаем с историческими конструкциями</h3>
+            <p>Обследование, 3D-сканирование и BIM: как понять существующее здание до первого эскиза.</p>
+            <span class="post__time">4 мин чтения</span>
+          </article>
+
+          <article class="post reveal" style="--d:.16s">
+            <div class="post__media">
+              <img src="assets/img/proj-quarter.jpg" alt="Современный квартал на месте бывшей промышленной территории" loading="lazy" decoding="async">
+            </div>
+            <div class="post__meta"><span>Исследования</span><span>9 октября 2026</span></div>
+            <h3>Город после реставрации: пять принципов</h3>
+            <p>Что делает обновлённый квартал живым: сценарии, первые этажи, свет и озеленение.</p>
+            <span class="post__time">6 мин чтения</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Контакты -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-top reveal">
+          <span class="label">(06) Контакты</span>
+          <span class="section-top__note">Ответим в течение рабочего дня</span>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__intro">
+            <h2 class="section-title reveal">Расскажите<br>о вашем здании</h2>
+            <p class="contact__lead reveal">Пришлите короткое описание задачи или ссылку на объект. Предложим следующий шаг и ориентир по срокам.</p>
+
+            <div class="contact__details reveal">
+              <div class="contact__detail">
+                <span class="label">Студия</span>
+                <p>Москва, Большая Дмитровка, 9/1<br>Пн–Пт, 10:00–19:00</p>
+              </div>
+              <div class="contact__detail">
+                <span class="label">Связь</span>
+                <p><a href="mailto:hello@obem-arch.ru">hello@obem-arch.ru</a><br><a href="tel:+74951202408">+7 495 120-24-08</a><br><a href="https://t.me/" target="_blank" rel="noopener">Telegram: @obem_arch</a></p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" data-contact-form novalidate>
+            <div class="field">
+              <label for="cf-name">Как к вам обращаться <span>*</span></label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Имя и фамилия" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cf-contact">Email или телефон <span>*</span></label>
+                <input id="cf-contact" name="contact" type="text" autocomplete="email" placeholder="you@company.ru" required>
+              </div>
+              <div class="field">
+                <label for="cf-company">Компания</label>
+                <input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Необязательно">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cf-type">Тип проекта</label>
+              <div class="select-wrap">
+                <select id="cf-type" name="type">
+                  <option value="Реставрация и приспособление">Реставрация и приспособление</option>
+                  <option value="Новое строительство">Новое строительство</option>
+                  <option value="Реконструкция">Реконструкция</option>
+                  <option value="Интерьеры">Интерьеры</option>
+                  <option value="Частный дом">Частный дом</option>
+                  <option value="Другое">Другое</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cf-message">Пара слов о задаче</label>
+              <textarea id="cf-message" name="message" rows="3" placeholder="Адрес объекта, площадь, что хотелось бы изменить"></textarea>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" name="consent" required>
+              <span class="checkbox__box" aria-hidden="true"></span>
+              <span>Согласен на обработку персональных данных</span>
+            </label>
+
+            <div class="contact-form__bottom">
+              <button class="btn btn--dark btn--submit" type="submit">Отправить заявку <span class="arr">↗</span></button>
+              <p class="contact-form__note">Отвечаем в течение рабочего дня. Без спама и рассылок.</p>
+            </div>
+
+            <div class="form-success" data-form-success role="status" aria-live="polite" hidden>
+              <span class="form-success__icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Спасибо! Заявка принята.</strong>
+                <p>Свяжемся с вами в течение рабочего дня, чтобы обсудить проект.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo logo--light" href="#top" aria-label="ОБЪЁМ — наверх">
+            <span class="logo__mark" aria-hidden="true"></span>
+            <span class="logo__text">ОБЪЁМ</span>
+          </a>
+          <p>Архитектурное бюро полного цикла. Реставрация, реконструкция и интерьеры.</p>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__col">
+            <span class="label">Навигация</span>
+            <a href="#projects">Проекты</a>
+            <a href="#expertise">Экспертиза</a>
+            <a href="#about">Бюро</a>
+            <a href="#journal">Журнал</a>
+            <a href="#contact">Контакты</a>
+          </div>
+          <div class="footer__col">
+            <span class="label">Связь</span>
+            <a href="mailto:hello@obem-arch.ru">hello@obem-arch.ru</a>
+            <a href="tel:+74951202408">+7 495 120-24-08</a>
+            <p>Москва, Большая Дмитровка, 9/1</p>
+          </div>
+          <div class="footer__col">
+            <span class="label">Соцсети</span>
+            <a href="https://t.me/" target="_blank" rel="noopener">Telegram ↗</a>
+            <a href="https://vk.com/" target="_blank" rel="noopener">ВКонтакте ↗</a>
+            <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__word" aria-hidden="true">ОБЪЁМ<i>*</i></div>
+
+      <div class="footer__bottom">
+        <span>© 2026 ОБЪЁМ · Архитектурное бюро</span>
+        <span>Демо-концепция сайта</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно проекта -->
+  <div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="project-modal__backdrop" data-modal-close></div>
+    <div class="project-modal__dialog" role="document">
+      <button class="project-modal__close" type="button" data-modal-close aria-label="Закрыть проект">
+        <span>Закрыть</span><i aria-hidden="true"></i>
+      </button>
+      <div class="project-modal__media">
+        <img src="assets/img/proj-mansion.jpg" alt="" data-modal-img>
+      </div>
+      <div class="project-modal__body">
+        <span class="label label--accent" data-modal-cat>Частная архитектура</span>
+        <h3 id="project-modal-title" data-modal-title>Резиденция «Сосны»</h3>
+        <p class="project-modal__desc" data-modal-desc></p>
+        <dl class="project-modal__facts">
+          <div><dt>Локация</dt><dd data-modal-location>Подмосковье</dd></div>
+          <div><dt>Площадь</dt><dd data-modal-area>420 м²</dd></div>
+          <div><dt>Год</dt><dd data-modal-year>2026</dd></div>
+          <div><dt>Статус</dt><dd data-modal-status>Реализован</dd></div>
+        </dl>
+        <a class="btn btn--dark" href="#contact" data-modal-cta>Обсудить похожий проект <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      .loader, .cursor { display: none !important; }
+      .js .reveal, .js .hero__title .line span { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
