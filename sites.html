@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайты, лендинги и блоки — YarBot · Ксения Мишарина</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#ffffff; --ink:#101828; --muted:#5b6b83; --line:#e4e9f2;
+    --blue:#1d4ed8; --blue2:#3b82f6; --green:#0e9f6e; --soft:#eaf1ff;
+    --shadow:0 10px 30px rgba(16,24,40,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(160deg,#0b1b3a 0%,#12306b 55%,#1d4ed8 100%);color:#fff;padding:54px 0 46px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:40px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+  .logo span{display:inline-flex;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--blue);align-items:center;justify-content:center;font-size:18px}
+  .top .links{display:flex;gap:22px;font-size:14px;opacity:.9}
+  header h1{font-size:44px;line-height:1.12;letter-spacing:-1px;margin:0 0 16px;max-width:820px}
+  header p{font-size:18px;color:#c9d8f5;max-width:720px;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;border-radius:10px;padding:13px 20px;font-weight:700;font-size:15px}
+  .btn-p{background:#fff;color:#12306b}
+  .btn-s{border:1px solid rgba(255,255,255,.45);color:#fff}
+  .facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}
+  .fact b{display:block;font-size:26px;line-height:1.1}
+  .fact span{font-size:13px;color:#b9cdf2}
+
+  section{padding:54px 0}
+  h2{font-size:30px;letter-spacing:-.6px;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 28px;max-width:760px}
+
+  .case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow);margin-bottom:24px}
+  .case .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}
+  .case h3{margin:0;font-size:23px;letter-spacing:-.3px}
+  .pill{background:var(--soft);color:var(--blue);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+  .case .role{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}header h1{font-size:32px}.facts{gap:22px}}
+  .case h4{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .case ul{margin:0;padding-left:18px}
+  .case li{margin:6px 0}
+  .stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .tag{background:#f1f4fa;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;color:#3d4a61}
+  .adapt{margin-top:18px;background:#f7fbff;border:1px dashed #bcd2f7;border-radius:10px;padding:12px 14px;font-size:14px;color:#29456f}
+  .shots{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:20px}
+  .shots img{width:100%;display:block;border:1px solid var(--line);border-radius:12px}
+  @media(max-width:820px){.shots{grid-template-columns:1fr}}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .serv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .serv b{display:block;font-size:17px;margin-bottom:4px}
+  .serv .price{color:var(--blue);font-weight:800;font-size:20px;margin:6px 0}
+  .serv .term{color:var(--muted);font-size:13px}
+  .serv p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step b{display:block;margin:6px 0 4px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+
+  .ctaBox{background:linear-gradient(135deg,#0b1b3a,#1d4ed8);color:#fff;border-radius:20px;padding:38px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+  .ctaBox h2{margin:0 0 8px;color:#fff}
+  .ctaBox p{margin:0;color:#c9d8f5;max-width:560px}
+  footer{padding:28px 0 50px;color:var(--muted);font-size:13px}
+
+  .note{background:#fff8e6;border:1px solid #f2dfa8;border-radius:12px;padding:14px 18px;font-size:14px;color:#7a5500;margin:24px 0 0}
+  .shotnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .review{margin-top:18px;padding:16px 18px;border-left:4px solid var(--green);background:#f2faf6;border-radius:0 12px 12px 0}
+  .review .q{font-size:15px;line-height:1.55;color:#173b2b;font-style:italic}
+  .review .a{margin-top:8px;font-size:13px;color:var(--muted);font-weight:600}
+  .review .a a{font-weight:700}
+  @media print{header{background:#12306b !important;-webkit-print-color-adjust:exact}body{background:#fff}.case,.serv,.step{box-shadow:none}.ctaBox{-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><span>Я</span> YarBot</div>
+      <div class="links">
+        <a href="index.html" style="color:#fff">Боты</a>
+        <a href="#cases" style="color:#fff">Работы</a>
+        <a href="#services" style="color:#fff">Что делаю</a>
+        <a href="#contact" style="color:#fff">Контакты</a>
+      </div>
+    </div>
+    <h1>Сайты, лендинги и блоки для сайта</h1>
+    <p>Делаю страницы, которые открываются с телефона и приводят заявки: лендинги, блоки для сайтов специалистов, формы и связка с Telegram-ботом. Ниже — готовые работы.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="https://t.me/Xenmisharina">Написать в Telegram</a>
+      <a class="btn btn-s" href="#cases">Смотреть работы</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>ПК · планшет · телефон</b><span>адаптив на всех размерах</span></div>
+      <div class="fact"><b>HTML / CSS / JS</b><span>без лишних зависимостей</span></div>
+      <div class="fact"><b>SaleBot · Tilda</b><span>вставка в готовый сайт</span></div>
+      <div class="fact"><b>от 1 дня</b><span>блок; лендинг — 3–7 дней</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="cases">
+  <div class="wrap">
+    <h2>Работы</h2>
+    <p class="lead">Два кейса: блок для сайта специалиста (тестовое задание) и лендинг с Telegram-ботом (демо-комплект).</p>
+
+    <article class="case">
+      <div class="head">
+        <div>
+          <h3>Блок «Образование и сертификаты» для сайта специалиста</h3>
+          <p class="role">HTML / CSS / JS · дипломы и сертификаты, фильтры, лайтбокс, адаптив · вставка в SaleBot</p>
+        </div>
+        <span class="pill">2026 · тестовое задание</span>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Задача</h4>
+          <ul>
+            <li>На странице специалиста дипломы и сертификаты лежали мелкой галереей — неудобно смотреть с телефона.</li>
+            <li>Нужно аккуратно показать 6 документов: дипломы, сертификаты и удостоверения.</li>
+            <li>Встроить блок в сайт на SaleBot без правок движка.</li>
+          </ul>
+          <h4 style="margin-top:18px">Что сделано</h4>
+          <ul>
+            <li>Секция из 6 карточек документов: вуз/организация, год, тип, подписи.</li>
+            <li>Фильтры по типу: все, дипломы, сертификаты, повышение квалификации.</li>
+            <li>Увеличенный просмотр: клик по документу открывает лайтбокс с листанием.</li>
+            <li>Клавиатура (стрелки, Esc) и свайпы на телефоне.</li>
+            <li>Адаптив: компьютер, планшет, телефон.</li>
+            <li>Для SaleBot разнесено на три части: HTML, CSS и отдельный JS (подключается один раз на сайт).</li>
+            <li>Демо-страница открывается локально, без сервера и интернета.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Кому подойдёт</h4>
+          <ul>
+            <li>Психологи, врачи, логопеды, коучи, репетиторы — специалисты с документами.</li>
+            <li>Учебные центры и студии.</li>
+            <li>Любой сайт, где нужно показать сертификаты и лицензии.</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JS (vanilla)</span>
+            <span class="tag">Лайтбокс</span><span class="tag">Свайпы</span><span class="tag">SaleBot</span>
+          </div>
+        </div>
+      </div>
+      <div class="shots" style="grid-template-columns:1.5fr 1fr 1fr">
+        <img src="tropa-1.jpg" alt="Блок «Образование и сертификаты»: сетка из 6 карточек документов с фильтрами">
+        <img src="tropa-2.jpg" alt="Лайтбокс на телефоне: увеличенный документ">
+        <img src="tropa-3.jpg" alt="Мобильная версия блока: карточки документов">
+      </div>
+      <p class="shotnote">Скриншоты с демо-страницы блока: версия для компьютера, лайтбокс на телефоне и мобильная вёрстка.</p>
+      <div class="adapt">Такой блок ставлю на сайт специалиста на SaleBot — без переделки движка и с сохранением ваших фото документов.</div>
+    </article>
+
+    <article class="case">
+      <div class="head">
+        <div>
+          <h3>«Новогодний ретрит» — лендинг + Telegram-бот</h3>
+          <p class="role">Одностраничный сайт · форма заявки · бот: заявки, статусы, напоминания</p>
+        </div>
+        <span class="pill">2026 · демо-комплект</span>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Задача</h4>
+          <ul>
+            <li>Закрытый выезд на 12 гостей: нужна страница с программой, приём заявок и бот, который ведёт участника до старта.</li>
+            <li>Заявки не должны теряться, а организатор — вручную напоминать каждому.</li>
+          </ul>
+          <h4 style="margin-top:18px">Что сделано</h4>
+          <ul>
+            <li>Лендинг из 5 блоков (шапка, о ретрите, программа, заявка, вопросы) с тёмной «зимней» эстетикой.</li>
+            <li>Форма заявки: валидация, защита от спама, экран «Заявка принята».</li>
+            <li>Telegram-бот (aiogram 3): меню с автоответами, приём заявок, вопрос организаторам, уведомления с кнопками статусов.</li>
+            <li>Напоминания участникам по расписанию.</li>
+            <li>Сайт и бот работают в одном процессе, база — SQLite; есть режим запуска без токена Telegram.</li>
+            <li>Тексты про даты и цены — демо-данные, меняются в одном файле.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Кому подойдёт</h4>
+          <ul>
+            <li>Авторские ретриты, выезды, интенсивы, конференции.</li>
+            <li>Специалисты, которые продают места на закрытые события.</li>
+            <li>Студии и школы с записью на поток.</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">Python 3.12</span><span class="tag">aiogram 3</span><span class="tag">aiohttp</span>
+            <span class="tag">SQLite</span><span class="tag">HTML / CSS / JS</span><span class="tag">Форма заявки</span>
+          </div>
+        </div>
+      </div>
+      <div class="shots" style="grid-template-columns:1fr 1fr 1fr">
+        <img src="retreat-1.jpg" alt="Лендинг «Новогодний ретрит»: первый экран с заголовком и кнопкой бронирования">
+        <img src="retreat-2.jpg" alt="Лендинг «Новогодний ретрит»: программа по дням">
+        <img src="retreat-3.jpg" alt="Лендинг «Новогодний ретрит»: блок заявки с формой">
+      </div>
+      <p class="shotnote">Скриншоты лендинга: первый экран, программа и форма заявки (тексты — демо).</p>
+      <div class="adapt">Соберу такой же комплект для вашего события или услуги: лендинг, форма заявки, Telegram-бот и напоминания.</div>
+    </article>
+  </div>
+</section>
+
+<section id="services" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Что делаю для сайтов</h2>
+    <div class="cols">
+      <div>
+        <h4>Страницы и блоки</h4>
+        <ul>
+          <li>Лендинги под услугу, событие или специалиста (чистый HTML/CSS/JS, Tilda, SaleBot).</li>
+          <li>Блоки для существующего сайта: образование и сертификаты, услуги, отзывы, тарифы.</li>
+          <li>Формы заявок: валидация, защита от спама, экран «Заявка принята».</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Связка с ботом и правки</h4>
+        <ul>
+          <li>Заявки с сайта приходят в Telegram — менеджер видит и обрабатывает сразу.</li>
+          <li>Адаптив под телефон, планшет и компьютер, лайтбоксы и галереи.</li>
+          <li>Правки и доработка готовой страницы: тексты, вёрстка, кнопки, формы.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="ctaBox">
+      <div>
+        <h2>Нужен сайт, лендинг или блок? — отвечу в течение дня</h2>
+        <p>Напишите задачу в Telegram или на почту: предложу решение, срок и стоимость.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn btn-p" href="https://t.me/Xenmisharina">Telegram: @Xenmisharina</a>
+        <a class="btn btn-s" href="tel:+79225994475">+7 (922) 599-44-75</a>
+        <a class="btn btn-s" href="mailto:xenmischarina@yandex.ru">xenmischarina@yandex.ru</a>
+        <a class="btn btn-s" href="index.html">← Telegram-боты и боты</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">YarBot · Ксения Мишарина · Сайты и лендинги · Ярославль · 2026</div>
+</footer>
+
+</body>
+</html>
