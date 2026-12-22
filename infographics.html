@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инфографика для Wildberries — YarBot · Ксения Мишарина</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#ffffff; --ink:#101828; --muted:#5b6b83; --line:#e4e9f2;
+    --blue:#1d4ed8; --blue2:#3b82f6; --green:#0e9f6e; --soft:#eaf1ff;
+    --shadow:0 10px 30px rgba(16,24,40,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{background:linear-gradient(160deg,#0b1b3a 0%,#12306b 55%,#1d4ed8 100%);color:#fff;padding:54px 0 46px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:40px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+  .logo span{display:inline-flex;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--blue);align-items:center;justify-content:center;font-size:18px}
+  .top .links{display:flex;gap:22px;font-size:14px;opacity:.9}
+  header h1{font-size:44px;line-height:1.12;letter-spacing:-1px;margin:0 0 16px;max-width:820px}
+  header p{font-size:18px;color:#c9d8f5;max-width:720px;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;border-radius:10px;padding:13px 20px;font-weight:700;font-size:15px}
+  .btn-p{background:#fff;color:#12306b}
+  .btn-s{border:1px solid rgba(255,255,255,.45);color:#fff}
+  .facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}
+  .fact b{display:block;font-size:26px;line-height:1.1}
+  .fact span{font-size:13px;color:#b9cdf2}
+
+  section{padding:54px 0}
+  h2{font-size:30px;letter-spacing:-.6px;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 28px;max-width:760px}
+
+  .case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow);margin-bottom:24px}
+  .case .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}
+  .case h3{margin:0;font-size:23px;letter-spacing:-.3px}
+  .pill{background:var(--soft);color:var(--blue);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+  .case .role{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}header h1{font-size:32px}.facts{gap:22px}}
+  .case h4{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .case ul{margin:0;padding-left:18px}
+  .case li{margin:6px 0}
+  .stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .tag{background:#f1f4fa;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;color:#3d4a61}
+  .adapt{margin-top:18px;background:#f7fbff;border:1px dashed #bcd2f7;border-radius:10px;padding:12px 14px;font-size:14px;color:#29456f}
+  .shots{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:20px}
+  .shots img{width:100%;display:block;border:1px solid var(--line);border-radius:12px}
+  @media(max-width:820px){.shots{grid-template-columns:1fr}}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .serv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .serv b{display:block;font-size:17px;margin-bottom:4px}
+  .serv .price{color:var(--blue);font-weight:800;font-size:20px;margin:6px 0}
+  .serv .term{color:var(--muted);font-size:13px}
+  .serv p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step b{display:block;margin:6px 0 4px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+
+  .ctaBox{background:linear-gradient(135deg,#0b1b3a,#1d4ed8);color:#fff;border-radius:20px;padding:38px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+  .ctaBox h2{margin:0 0 8px;color:#fff}
+  .ctaBox p{margin:0;color:#c9d8f5;max-width:560px}
+  footer{padding:28px 0 50px;color:var(--muted);font-size:13px}
+
+  .note{background:#fff8e6;border:1px solid #f2dfa8;border-radius:12px;padding:14px 18px;font-size:14px;color:#7a5500;margin:24px 0 0}
+  .shotnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .review{margin-top:18px;padding:16px 18px;border-left:4px solid var(--green);background:#f2faf6;border-radius:0 12px 12px 0}
+  .review .q{font-size:15px;line-height:1.55;color:#173b2b;font-style:italic}
+  .review .a{margin-top:8px;font-size:13px;color:var(--muted);font-weight:600}
+  .review .a a{font-weight:700}
+  @media print{header{background:#12306b !important;-webkit-print-color-adjust:exact}body{background:#fff}.case,.serv,.step{box-shadow:none}.ctaBox{-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><span>Я</span> YarBot</div>
+      <div class="links">
+        <a href="index.html" style="color:#fff">Боты</a>
+        <a href="sites.html" style="color:#fff">Сайты</a>
+        <a href="#cases" style="color:#fff">Работы</a>
+        <a href="#services" style="color:#fff">Что делаю</a>
+        <a href="#contact" style="color:#fff">Контакты</a>
+      </div>
+    </div>
+    <h1>Инфографика для карточек Wildberries и маркетплейсов</h1>
+    <p>Делаю слайды для карточек товара, которые продают: главное фото по правилам Wildberries и дополнительные слайды с фишками, характеристиками и комплектацией. Ниже — готовый пример на 5 товаров.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="https://t.me/Xenmisharina">Написать в Telegram</a>
+      <a class="btn btn-s" href="#cases">Смотреть работы</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>1200 × 1600</b><span>формат 3:4 · JPG · sRGB</span></div>
+      <div class="fact"><b>6 слайдов</b><span>на каждый товар</span></div>
+      <div class="fact"><b>30 слайдов</b><span>5 товаров в примере</span></div>
+      <div class="fact"><b>Python + HTML</b><span>сборка по шаблону</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="cases">
+  <div class="wrap">
+    <h2>Работы</h2>
+    <p class="lead">Пример: 5 товаров, по 6 слайдов на каждый — обложка и пять слайдов инфографики.</p>
+
+    <article class="case">
+      <div class="head">
+        <div>
+          <h3>Инфографика для карточек Wildberries — 5 товаров</h3>
+          <p class="role">30 слайдов 3:4 · фото товара, фишки, характеристики, для чего подойдёт, комплектация, схема подключения</p>
+        </div>
+        <span class="pill">2026 · примеры работ</span>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Задача</h4>
+          <ul>
+            <li>Товар на маркетплейсе теряется среди одинаковых карточек: главное фото не по правилам, характеристики спрятаны в описании.</li>
+            <li>Покупатель не понимает, что в комплекте и как товар подключается.</li>
+            <li>Нужны слайды, которые объясняют товар без продавца, и соответствуют требованиям WB.</li>
+          </ul>
+          <h4 style="margin-top:18px">Что сделано</h4>
+          <ul>
+            <li>Главное фото: светлый нейтральный фон, товар 75–80% кадра, без текста, плашек и логотипов.</li>
+            <li>Пять слайдов на товар: «коротко о главном», цифры и характеристики, для чего подойдёт, комплектация, схема подключения.</li>
+            <li>Пять товаров: RODE NT1-A, Focusrite Scarlett 2i2, Behringer Xenyx Q802USB, Audio-Technica ATH-M50x, Yamaha HS8.</li>
+            <li>Единый стиль: шрифты Onest и Oswald, акцентный цвет, светлые и тёмные слайды.</li>
+            <li>Сборка автоматическая: HTML-шаблоны + Python/Pillow — тексты и цены меняются быстро.</li>
+            <li>Учтены правила WB: без цен, скидок, «лучших» и «хитов».</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Кому подойдёт</h4>
+          <ul>
+            <li>Продавцы Wildberries и Ozon.</li>
+            <li>Поставщики и бренды техники.</li>
+            <li>Дизайнеры и агентства — под свои проекты.</li>
+          </ul>
+          <div class="stack">
+            <span class="tag">Python</span><span class="tag">Pillow</span><span class="tag">HTML / CSS</span>
+            <span class="tag">Chrome headless</span><span class="tag">1200×1600</span><span class="tag">3:4</span>
+          </div>
+        </div>
+      </div>
+      <div class="shots" style="grid-template-columns:1fr">
+        <img src="wb-1.jpg" alt="Пять товаров — обложки карточек Wildberries: микрофон, аудиокарта, микшер, наушники, мониторы">
+      </div>
+      <div class="shots" style="grid-template-columns:1fr 1fr">
+        <img src="wb-2.jpg" alt="RODE NT1-A — 6 слайдов: обложка, коротко о главном, характеристики, сценарии, комплектация, схема подключения">
+        <img src="wb-3.jpg" alt="Behringer Xenyx Q802USB — 6 слайдов инфографики">
+      </div>
+      <p class="shotnote">Контактные листы: 5 обложек товаров и два полных набора по 6 слайдов.</p>
+      <div class="adapt">Соберу такой комплект под ваши товары: 6 слайдов на каждый. Стоимость и срок — после просмотра ассортимента и задачи.</div>
+    </article>
+  </div>
+</section>
+
+<section id="services" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Что входит</h2>
+    <div class="cols">
+      <div>
+        <h4>Слайды для карточки</h4>
+        <ul>
+          <li>Главное фото (обложка) по требованиям площадки.</li>
+          <li>Инфографика: преимущества, характеристики, сценарии, комплект, подключение.</li>
+          <li>Единый стиль под ваш бренд: шрифты, цвета, иконки.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Как работаем</h4>
+        <ul>
+          <li>Пришлите ссылки на товары и фото — скажу срок и стоимость.</li>
+          <li>Правки в объёме — бесплатно; отдаю готовые JPG 1200×1600.</li>
+          <li>Можно добавить в комплект карточки для Ozon и Яндекс Маркета.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="ctaBox">
+      <div>
+        <h2>Нужна инфографика для карточек? — отвечу в течение дня</h2>
+        <p>Напишите в Telegram или на почту: посмотрю товары и скажу срок и стоимость.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn btn-p" href="https://t.me/Xenmisharina">Telegram: @Xenmisharina</a>
+        <a class="btn btn-s" href="tel:+79225994475">+7 (922) 599-44-75</a>
+        <a class="btn btn-s" href="mailto:xenmischarina@yandex.ru">xenmischarina@yandex.ru</a>
+        <a class="btn btn-s" href="sites.html">Сайты и лендинги →</a>
+        <a class="btn btn-s" href="index.html">← Telegram-боты</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">YarBot · Ксения Мишарина · Инфографика для маркетплейсов · Ярославль · 2026</div>
+</footer>
+
+</body>
+</html>
