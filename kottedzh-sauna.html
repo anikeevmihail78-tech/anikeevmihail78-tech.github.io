@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Коттедж с сауной — Telegram-бот бронирования · интерактивное демо</title>
+<meta name="description" content="Интерактивный прототип Telegram-бота для коттеджа: выбор дат, расчёт стоимости, заявка хозяину, предоплата и напоминания о заезде.">
+<meta property="og:title" content="Telegram-бот для «Коттеджа с сауной» — интерактивное демо">
+<meta property="og:description" content="Гость выбирает даты в календаре, бот считает стоимость и присылает заявку хозяину. Нажимайте кнопки — всё работает как в настоящем боте.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://anikeevmihail78-tech.github.io/kottedzh-sauna-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#f4f1e8; --ink:#1c2a22; --muted:#5f6f64;
+    --forest:#2f5d3a; --amber:#b9772f;
+    --card:#fff; --line:#e6e1d5;
+    --tg-bg:#e3e9ee; --tg-blue:#2b7fd8; --tg-out:#d9fdd3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 8% -5%, #e6efe2 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #f3e9d8 0%, transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header.top{padding:34px 0 26px}
+  .badge-t{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#7a5524;background:#f6e7cf;border:1px solid #ecd6b3;border-radius:99px;padding:5px 12px;margin-bottom:12px}
+  .top h1{font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.8px;margin:0 0 10px;max-width:800px}
+  .top h1 span{color:var(--forest)}
+  .top p.lead{margin:0;max-width:740px;color:var(--muted);font-size:16px}
+
+  .layout{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:34px;align-items:start;padding-bottom:50px}
+
+  /* ---------- телефон ---------- */
+  .stage{display:flex;flex-direction:column;gap:13px;align-items:center}
+  .roles{display:flex;gap:5px;background:#e7e0d0;border-radius:14px;padding:4px;width:max-content;max-width:100%}
+  .roles button{
+    position:relative;border:0;background:transparent;padding:9px 18px;border-radius:11px;
+    font-family:inherit;font-size:14px;font-weight:700;color:#5d6b60;cursor:pointer;white-space:nowrap;
+  }
+  .roles button.active{background:#fff;color:var(--forest);box-shadow:0 2px 8px rgba(0,0,0,.09)}
+  .ub{position:absolute;top:-5px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e0423e;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
+  .ub.on{display:inline-flex}
+
+  .phone{width:390px;max-width:100%;height:700px;background:#101418;border-radius:46px;padding:10px;box-shadow:0 34px 60px -24px rgba(20,40,28,.55), inset 0 0 0 2px #1d2429;flex:none}
+  .screen{position:relative;width:100%;height:100%;background:var(--tg-bg);border-radius:37px;overflow:hidden;display:flex;flex-direction:column}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:10px 24px 4px;font-size:12.5px;font-weight:700;color:#1f2a33;flex:none}
+  .chathead{display:flex;align-items:center;gap:10px;padding:5px 12px 9px;background:#fff;border-bottom:1px solid #d6dee5;flex:none}
+  .chathead .back{font-size:26px;line-height:1;color:#2b7fd8;font-weight:400;margin-top:-3px}
+  .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3f7d4e,#2f5d3a);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .hin{flex:1;min-width:0}
+  .hname{font-size:14.5px;font-weight:700;line-height:1.2;color:#16212b}
+  .hsub{font-size:11.5px;color:#7b93a6;line-height:1.2}
+  .dots{font-size:20px;color:#7b93a6;padding:0 4px}
+
+  .msgs{flex:1;overflow-y:auto;padding:10px 10px 6px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+  .daysep{align-self:center;font-size:11.5px;font-weight:600;color:#5f7485;background:rgba(255,255,255,.55);border-radius:20px;padding:2px 11px;margin-bottom:2px}
+  .rowmsg{display:flex}
+  .rowmsg.me{justify-content:flex-end}
+  .bubble{max-width:86%}
+  .bubble.wide{max-width:100%;width:100%}
+  .msg{background:#fff;border-radius:14px 14px 14px 5px;padding:6px 10px 5px;font-size:13.8px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(15,30,40,.1)}
+  .rowmsg.me .msg{background:var(--tg-out);border-radius:14px 14px 5px 14px}
+  .msg code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px}
+  .msg .t{float:right;font-size:10px;color:#7d94a5;margin:5px 0 0 8px;line-height:1.25}
+  .typing{display:inline-flex;gap:4px;padding:11px 13px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#9fb0be;animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}
+  .typing i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+  .kb{display:flex;flex-direction:column;gap:5px;margin-top:5px}
+  .kb-row{display:flex;gap:5px}
+  .kb button{
+    flex:1 1 0;min-width:0;background:#fff;border:0;border-radius:9px;padding:8px 5px;
+    font-family:inherit;font-size:12.8px;font-weight:600;line-height:1.2;color:var(--tg-blue);cursor:pointer;
+    box-shadow:0 1px 0 rgba(15,30,40,.14);transition:transform .06s, background .12s;
+  }
+  .kb button:hover{background:#f4f8fd}
+  .kb button:active{transform:scale(.97)}
+  .kb button.hdr{background:transparent;box-shadow:none;color:#8496a6;font-size:10.5px;font-weight:600;padding:4px 0;cursor:default}
+  .kb button.mo{color:#243746;font-size:12.8px;font-weight:700}
+  .kb button.off{color:#bcc8d1;background:#f1f5f8;box-shadow:none;cursor:default}
+  .kb button.ph{visibility:hidden;box-shadow:none;background:transparent}
+  .kb.cal button{font-size:12.5px;padding:7px 0}
+
+  .composer{display:flex;gap:8px;align-items:center;padding:8px 10px 12px;background:#fff;border-top:1px solid #d6dee5;flex:none}
+  .composer input{flex:1;border:0;background:#f1f4f7;border-radius:20px;padding:10px 14px;font-family:inherit;font-size:14px;outline:none;min-width:0;color:#16212b}
+  .composer input:focus{background:#e9eef3}
+  .composer button{width:40px;height:40px;border-radius:50%;border:0;background:var(--tg-blue);color:#fff;font-size:15px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+  .composer button:active{transform:scale(.95)}
+
+  /* ---------- демо-панель ---------- */
+  .demo{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .demo .dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:#8a7a60;font-weight:700;margin-bottom:8px}
+  .demo .btns{display:flex;flex-wrap:wrap;gap:6px}
+  .demo button{border:1px solid #e2d6c0;background:#fbf6ec;border-radius:10px;padding:8px 11px;font-family:inherit;font-size:13px;font-weight:600;color:#6b4c1f;cursor:pointer}
+  .demo button:hover{background:#f6ecd9}
+  .demo button.reset{border-color:#dfe3e6;background:#f4f6f8;color:#3d4b57}
+
+  /* ---------- правая колонка ---------- */
+  .side{display:flex;flex-direction:column;gap:16px}
+  .side-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px -22px rgba(40,50,30,.35)}
+  .side-card h2{font-size:17px;margin:0 0 11px;letter-spacing:-.2px}
+  .feat{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .feat li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+  .feat .ic{width:30px;height:30px;flex:none;border-radius:9px;background:#eef3ea;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .feat b{display:block;font-weight:700}
+  .feat span{display:block;color:var(--muted);font-size:13px}
+  .side-card ol{margin:0;padding-left:19px;display:grid;gap:7px;font-size:14px}
+  .side-card ol li::marker{font-weight:700;color:var(--forest)}
+  .note{background:#fbf7ee;border-color:#ecdfc6}
+  .note p{margin:0;font-size:13.5px;color:#5c5342}
+  .contact{margin:0;font-size:13.5px;color:var(--muted)}
+  .contact b{color:var(--ink)}
+
+  footer.foot{padding:0 0 30px;font-size:13px;color:#8a8577;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  footer.foot a{color:var(--forest);font-weight:600;text-decoration:none}
+  footer.foot a:hover{text-decoration:underline}
+
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);max-width:min(440px,92vw);
+    background:#22322c;color:#fff;font-size:13.5px;line-height:1.35;padding:11px 16px;border-radius:12px;
+    opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width: 1000px){
+    .layout{grid-template-columns:1fr;gap:22px}
+    .side{max-width:640px;margin:0 auto;width:100%}
+    .stage{max-width:640px;margin:0 auto;width:100%}
+  }
+  @media (max-width: 460px){
+    .wrap{padding:0 12px}
+    header.top{padding:22px 0 16px}
+    .phone{width:100%;height:640px;border-radius:34px;padding:7px}
+    .screen{border-radius:29px}
+    .roles{width:100%}
+    .roles button{flex:1}
+    .demo{max-width:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="badge-t">Интерактивное демо · прототип</span>
+    <h1>Telegram-бот для <span>«Коттеджа с сауной»</span></h1>
+    <p class="lead">Гость сам выбирает даты в календаре, бот считает стоимость и присылает заявку хозяину в Telegram.
+      Дальше — подтверждение, предоплата и напоминания о заезде. Нажимайте кнопки в чате — всё работает как в настоящем боте.</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="stage">
+    <div class="roles" role="tablist" aria-label="Роль">
+      <button type="button" data-role="guest" class="active">👤 Гость <span class="ub" id="ub-guest"></span></button>
+      <button type="button" data-role="host">🏠 Хозяин <span class="ub" id="ub-host"></span></button>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="statusbar"><span id="clock">13:12</span><span>●●●&nbsp;▮▮▮</span></div>
+        <div class="chathead">
+          <span class="back">‹</span>
+          <div class="ava">🏡</div>
+          <div class="hin">
+            <div class="hname">Коттедж с сауной</div>
+            <div class="hsub" id="chatSub">бот · онлайн</div>
+          </div>
+          <span class="dots">⋮</span>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="composer">
+          <input id="inp" autocomplete="off" placeholder="Сообщение…">
+          <button id="send" type="button" aria-label="Отправить">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="dt">⏩ Промотать время — что бот пришлёт сам</div>
+      <div class="btns">
+        <button type="button" data-sim="pay">Напоминание об оплате (+3 ч)</button>
+        <button type="button" data-sim="day_before">Завтра заезд</button>
+        <button type="button" data-sim="day_of">Сегодня заезд</button>
+        <button type="button" data-sim="reset" class="reset">🔄 Сбросить демо</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="side-card">
+      <h2>Что умеет бот</h2>
+      <ul class="feat">
+        <li><span class="ic">📅</span><div><b>Календарь и занятость</b><span>Гость выбирает даты заезда и выезда. Занятые и прошедшие даты недоступны.</span></div></li>
+        <li><span class="ic">🧮</span><div><b>Расчёт стоимости</b><span>Будни / выходные, число ночей, допуслуги (сауна), предоплата 30 % — всё считается само.</span></div></li>
+        <li><span class="ic">🔔</span><div><b>Заявка — сразу хозяину в Telegram</b><span>С кнопками «Подтвердить», «Отклонить», «Написать гостю».</span></div></li>
+        <li><span class="ic">💳</span><div><b>Предоплата</b><span>Бот отправляет реквизиты, ждёт «Я оплатил» и подтверждение от хозяина.</span></div></li>
+        <li><span class="ic">⏰</span><div><b>Напоминания</b><span>Об оплате, за день до заезда и в день заезда — автоматически.</span></div></li>
+        <li><span class="ic">📋</span><div><b>Сводка заездов</b><span>Кто, когда и на сколько приезжает, оплачен ли депозит.</span></div></li>
+        <li><span class="ic">💬</span><div><b>Вопросы гостя</b><span>Приходят хозяину в тот же чат, ответ уходит гостю.</span></div></li>
+        <li><span class="ic">⭐</span><div><b>Отзывы и повторные заезды</b><span>В рабочей версии: просьба об отзыве после выезда и приглашение вернуться.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="side-card">
+      <h2>Как смотреть</h2>
+      <ol>
+        <li>В роли «Гость» нажмите «📅 Забронировать»: даты → сауна → имя и телефон → «Отправить заявку».</li>
+        <li>Переключитесь на «🏠 Хозяин» — заявка уже пришла. Нажмите «✅ Подтвердить».</li>
+        <li>Вернитесь к гостю — бот пришлёт реквизиты. Нажмите «💳 Я оплатил», потом подтвердите оплату в чате хозяина.</li>
+        <li>Кнопки «Промотать время» показывают напоминания, которые бот отправит сам.</li>
+      </ol>
+    </section>
+
+    <section class="side-card note">
+      <h2>Честно о демо</h2>
+      <p>Это интерактивный прототип: интерфейс и логика показаны на демо-данных. Цены (8 000 / 10 000 ₽, сауна 1 500 ₽),
+        занятые даты и реквизиты — заглушки, в рабочей версии подставляются ваши. Сам бот в Telegram здесь не подключён —
+        в рабочем проекте он работает на aiogram и живёт на сервере.</p>
+    </section>
+
+    <section class="side-card">
+      <p class="contact"><b>Ксения Мишарина</b> · Telegram-боты и автоматизация<br>
+        Telegram: <b>@Xenmisharina</b> · +7 (922) 599-44-75</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot wrap">
+  <a href="./">← Портфолио</a>
+  <span>Прототип · демо-данные · 2026</span>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+   ДЕМО-ДАННЫЕ — меняются здесь (цены, адрес, реквизиты, правила)
+   ===================================================================== */
+const CFG = {
+  name: 'Коттедж с сауной',
+  address: '2-й Ямской пр., 7, Ярославль',
+  weekday: 8000,        // ночь вс–чт
+  weekend: 10000,       // ночь пт, сб
+  saunaPrice: 1500,     // сеанс 2 часа
+  prepayPct: 30,        // предоплата, %
+  checkinTime: '15:00',
+  checkoutTime: '12:00',
+  maxNights: 14,
+  maxGuests: 6,
+  card: '2202 2002 2002 2000',   // демо-реквизиты
+  cardHolder: 'Ксения М.',
+  payDays: 3,           // сколько дней даётся на предоплату
+};
+
+/* =====================================================================
+   Утилиты
+   ===================================================================== */
+const MONTHS_NOM = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const DOW = ['вс','пн','вт','ср','чт','пт','сб'];
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function sod(d){ const x = new Date(d); x.setHours(0,0,0,0); return x; }
+function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+const TODAY = sod(new Date());
+
+function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + ' ₽'; }
+function mon3(d){ return MONTHS_GEN[d.getMonth()].slice(0, 3); }
+function dShort(d){ return d.getDate() + ' ' + MONTHS_GEN[d.getMonth()]; }
+function dLong(d){ return d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + ', ' + DOW[d.getDay()]; }
+function plural(n, a, b, c){
+  const n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return a;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return b;
+  return c;
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function nowHM(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function btn(t, act, extra){ return Object.assign({t: t, act: act}, extra || {}); }
+
+/* =====================================================================
+   Состояние демо
+   ===================================================================== */
+let state;        // { nextId, bookings: [] }
+let current;      // 'guest' | 'host'
+let chats;        // { guest: [msg], host: [msg] }
+let unread;       // { guest: n, host: n }
+let typing;       // { guest: bool, host: bool }
+let wait;         // { role, handle(text) } — ждём текст от пользователя
+let draft;        // черновик брони
+let locked;       // блокировка кликов во время «печатает…»
+
+const chatsEl = () => document.getElementById('msgs');
+
+/* Занятые даты-заглушки (как будто другие гости уже забронировали) */
+function demoBusy(){
+  return [
+    { from: addDays(TODAY, 5),  to: addDays(TODAY, 8) },
+    { from: addDays(TODAY, 12), to: addDays(TODAY, 14) },
+    { from: addDays(TODAY, 20), to: addDays(TODAY, 24) },
+  ];
+}
+function allBusy(){
+  const own = (state ? state.bookings : [])
+    .filter(b => b.status !== 'rejected')
+    .map(b => ({ from: b.from, to: b.to }));
+  return demoBusy().concat(own);
+}
+function isBusyDay(d){
+  const t = sod(d).getTime();
+  return allBusy().some(r => t >= r.from.getTime() && t < r.to.getTime());
+}
+function rangeFree(from, to){
+  for (let x = new Date(from); x < to; x = addDays(x, 1)) {
+    if (isBusyDay(x)) return false;
+  }
+  return true;
+}
+
+/* Цена по ночам: ночь с пт/сб — выходная */
+function priceOf(from, to){
+  let total = 0;
+  const lines = [];
+  for (let d = new Date(from); d < to; d = addDays(d, 1)) {
+    const wd = d.getDay();
+    const isW = wd === 5 || wd === 6;
+    const p = isW ? CFG.weekend : CFG.weekday;
+    total += p;
+    lines.push('• ' + d.getDate() + ' ' + mon3(d) + ' (' + DOW[wd] + ') → ' + addDays(d, 1).getDate() + ' ' + mon3(addDays(d, 1)) +
+      ' · ' + (isW ? 'выходная' : 'будняя') + ' · ' + fmt(p));
+  }
+  return { total: total, lines: lines, nights: lines.length };
+}
+
+/* =====================================================================
+   Сообщения и рендер
+   ===================================================================== */
+function addMsg(role, m){
+  m = Object.assign({ who: 'bot', time: nowHM() }, m);
+  if (m.calSpec) {
+    const f = m.calSpec.from;
+    m.cal = {
+      mode: m.calSpec.mode,
+      from: f,
+      month: m.calSpec.mode === 'in'
+        ? new Date(TODAY.getFullYear(), TODAY.getMonth(), 1)
+        : new Date(f.getFullYear(), f.getMonth(), 1),
+    };
+    m.kb = calRows(m);
+  }
+  chats[role].push(m);
+  if (role === current) renderChat();
+  else { unread[role]++; renderBadges(); }
+}
+
+/* Бот «печатает» и присылает сообщения по очереди */
+async function bot(role, items){
+  locked = true;
+  try {
+    for (const it of items) {
+      typing[role] = true;
+      if (role === current) renderChat();
+      await sleep(it.delay != null ? it.delay : 550);
+      typing[role] = false;
+      addMsg(role, it);
+    }
+  } finally {
+    typing[role] = false;
+    locked = false;
+    if (role === current) renderChat();
+  }
+}
+
+function renderBadges(){
+  ['guest', 'host'].forEach(r => {
+    const el = document.getElementById('ub-' + r);
+    el.textContent = unread[r] > 9 ? '9+' : String(unread[r]);
+    el.classList.toggle('on', unread[r] > 0);
+  });
+}
+
+function msgNode(m){
+  const row = document.createElement('div');
+  row.className = 'rowmsg ' + (m.who === 'me' ? 'me' : 'bot');
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble' + (m.cal ? ' wide' : '');
+  const msg = document.createElement('div');
+  msg.className = 'msg';
+  msg.innerHTML = m.text + '<span class="t">' + (m.time || '') + '</span>';
+  bubble.appendChild(msg);
+
+  if (m.kb && !m.kbUsed) {
+    const kb = document.createElement('div');
+    kb.className = 'kb' + (m.cal ? ' cal' : '');
+    m.kb.forEach((r, ri) => {
+      const kr = document.createElement('div');
+      kr.className = 'kb-row';
+      r.forEach((b, ci) => {
+        const bt = document.createElement('button');
+        bt.type = 'button';
+        bt.textContent = b.t;
+        if (b.hdr) bt.classList.add('hdr');
+        if (b.mo) bt.classList.add('mo');
+        if (b.ph) bt.classList.add('ph');
+        if (b.off) bt.classList.add('off');
+        bt.addEventListener('click', () => clickBtn(m, ri, ci));
+        kr.appendChild(bt);
+      });
+      kb.appendChild(kr);
+    });
+    bubble.appendChild(kb);
+  }
+  row.appendChild(bubble);
+  return row;
+}
+
+function renderChat(){
+  const box = chatsEl();
+  box.innerHTML = '';
+  const day = document.createElement('div');
+  day.className = 'daysep';
+  day.textContent = 'Сегодня';
+  box.appendChild(day);
+  (chats[current] || []).forEach(m => box.appendChild(msgNode(m)));
+  if (typing[current]) {
+    const t = document.createElement('div');
+    t.className = 'rowmsg bot';
+    t.innerHTML = '<div class="bubble"><div class="msg typing"><i></i><i></i><i></i></div></div>';
+    box.appendChild(t);
+  }
+  box.scrollTop = box.scrollHeight;
+  document.getElementById('chatSub').textContent = current === 'guest' ? 'бот · онлайн' : 'бот · уведомления владельцу';
+  document.getElementById('inp').placeholder = current === 'guest' ? 'Сообщение…' : 'Ответ гостю…';
+}
+
+function clickBtn(m, r, c){
+  if (locked || m.kbUsed) return;
+  const b = m.kb[r] && m.kb[r][c];
+  if (!b || b.hdr || b.off || b.ph) return;
+  if (b.nav) {
+    b.act();
+    m.kb = calRows(m);
+    renderChat();
+    return;
+  }
+  m.kbUsed = true;
+  b.act();
+  renderChat();
+}
+
+/* =====================================================================
+   Календарь
+   ===================================================================== */
+function dayEnabled(m, d){
+  const cal = m.cal;
+  if (cal.mode === 'in') {
+    if (d < TODAY) return false;
+    return !isBusyDay(d);
+  }
+  if (d <= cal.from) return false;
+  if (d > addDays(cal.from, CFG.maxNights)) return false;
+  return rangeFree(cal.from, d);
+}
+
+function calRows(m){
+  const cal = m.cal;
+  const month = cal.month;
+  const y = month.getFullYear(), mo = month.getMonth();
+  const minM = cal.mode === 'in'
+    ? new Date(TODAY.getFullYear(), TODAY.getMonth(), 1)
+    : new Date(cal.from.getFullYear(), cal.from.getMonth(), 1);
+  const maxM = cal.mode === 'in'
+    ? new Date(TODAY.getFullYear(), TODAY.getMonth() + 2, 1)
+    : new Date(cal.from.getFullYear(), cal.from.getMonth() + 1, 1);
+
+  const rows = [];
+  rows.push([
+    { t: '‹', nav: true, off: month <= minM, act: () => { cal.month = new Date(y, mo - 1, 1); } },
+    { t: MONTHS_NOM[mo] + ' ' + y, hdr: true, mo: true },
+    { t: '›', nav: true, off: month >= maxM, act: () => { cal.month = new Date(y, mo + 1, 1); } },
+  ]);
+  rows.push(['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(t => ({ t: t, hdr: true })));
+
+  const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
+  let cur = [];
+  for (let i = 0; i < lead; i++) cur.push({ t: '', hdr: true, ph: true });
+  const dim = new Date(y, mo + 1, 0).getDate();
+  for (let d = 1; d <= dim; d++) {
+    const date = new Date(y, mo, d);
+    const en = dayEnabled(m, date);
+    cur.push({ t: String(d), off: !en, act: en ? () => pickDay(m, date) : null });
+    if (cur.length === 7) { rows.push(cur); cur = []; }
+  }
+  if (cur.length) {
+    while (cur.length < 7) cur.push({ t: '', hdr: true, ph: true });
+    rows.push(cur);
+  }
+  return rows;
+}
+
+function calMsg(mode, from){
+  return {
+    who: 'bot',
+    text: mode === 'in'
+      ? '📅 <b>Выберите дату заезда</b>\nСерые даты — заняты или уже прошли.'
+      : '📅 <b>Выберите дату выезда</b>\nМожно до ' + CFG.maxNights + ' ночей. Серые даты — недоступны.',
+    calSpec: { mode: mode, from: from },
+  };
+}
+
+function pickDay(m, date){
+  if (m.cal.mode === 'in') {
+    draft = { from: date };
+    bot('guest', [
+      { text: 'Заезд — <b>' + dLong(date) + '</b> ✅\nТеперь выберите дату выезда.', delay: 450 },
+      calMsg('out', date),
+    ]);
+  } else {
+    draft.to = date;
+    showCalc();
+  }
+}
+
+/* =====================================================================
+   Сценарий гостя
+   ===================================================================== */
+function mainMenuKb(){
+  return [
+    [btn('📅 Забронировать', onBook)],
+    [btn('💰 Цены и правила', onPrices), btn('🛁 Сауна', onSauna)],
+    [btn('💬 Задать вопрос', onQuestion)],
+  ];
+}
+
+function welcomeText(){
+  return '🏡 <b>' + CFG.name + '</b>\n📍 ' + CFG.address + '\n\n' +
+    'Дом на ' + CFG.maxGuests + ' гостей: сауна на дровах, мангал и беседка, парковка. До центра Ярославля — 10 минут.\n\n' +
+    '💰 Будни (вс–чт) — ' + fmt(CFG.weekday) + '/ночь\n' +
+    '💰 Выходные (пт, сб) — ' + fmt(CFG.weekend) + '/ночь\n' +
+    '🛁 Сауна — ' + fmt(CFG.saunaPrice) + ' за сеанс\n\n' +
+    'Заезд с ' + CFG.checkinTime + ', выезд до ' + CFG.checkoutTime + '.\n' +
+    'Выберите, что хотите сделать 👇';
+}
+
+function hostIntro(){
+  return '👋 Это ваш чат с ботом аренды.\n\nСюда приходят:\n' +
+    '🔔 новые заявки на бронирование;\n💬 вопросы гостей;\n💰 сообщения об оплате;\n📋 сводки о заездах.\n\n' +
+    'Оформите заявку в чате «Гость» — она появится здесь.';
+}
+
+function onBook(){ bot('guest', [calMsg('in', null)]); }
+
+function onPrices(){
+  bot('guest', [{
+    text: '💰 <b>Цены</b>\n' +
+      '• Будни (ночь вс–чт): ' + fmt(CFG.weekday) + '\n' +
+      '• Выходные (пт, сб): ' + fmt(CFG.weekend) + '\n' +
+      '• Сауна на дровах, 2 часа: ' + fmt(CFG.saunaPrice) + '\n' +
+      '• Мангал и беседка: бесплатно\n\n' +
+      '📌 <b>Правила</b>\n' +
+      '• Заезд с ' + CFG.checkinTime + ', выезд до ' + CFG.checkoutTime + '\n' +
+      '• До ' + CFG.maxGuests + ' гостей\n' +
+      '• Предоплата ' + CFG.prepayPct + '% после подтверждения брони\n' +
+      '• Можно с детьми и питомцами',
+    kb: [[btn('📅 Забронировать', onBook)], [btn('← В меню', onMenu)]],
+  }]);
+}
+
+function onSauna(){
+  bot('guest', [{
+    text: '🛁 <b>Сауна на дровах</b>\n\nФинская сауна на 6 человек прямо в доме: печь на дровах, веники, прохладная купель после пара.\n\n' +
+      fmt(CFG.saunaPrice) + ' за сеанс (2 часа). Добавляется при бронировании или по приезду.',
+    kb: [[btn('📅 Забронировать', onBook)], [btn('← В меню', onMenu)]],
+  }]);
+}
+
+function onMenu(){
+  bot('guest', [{ text: 'Выберите, что хотите сделать 👇', delay: 350, kb: mainMenuKb() }]);
+}
+
+function onQuestion(){
+  wait = { role: 'guest', handle: inputQuestion };
+  bot('guest', [{ text: '✍️ Напишите ваш вопрос одним сообщением — передам хозяину.', delay: 350 }]);
+}
+
+async function inputQuestion(text){
+  await bot('guest', [{ text: '✅ Вопрос отправлен хозяину. Ответ придёт в этот чат.', delay: 450 }]);
+  await bot('host', [{
+    text: '💬 <b>Вопрос от гостя</b>\n' + esc(text),
+    delay: 550,
+    kb: [[btn('💬 Ответить', () => hostAnswer())]],
+  }]);
+}
+
+function hostAnswer(){
+  wait = { role: 'host', handle: hostAnswerSend };
+  bot('host', [{ text: '✍️ Напишите ответ гостю одним текстом.', delay: 300 }]);
+}
+
+async function hostAnswerSend(text){
+  await bot('guest', [{ text: '💬 <b>Хозяин:</b> ' + esc(text), delay: 450 }]);
+  await bot('host', [{ text: '✅ Ответ отправлен гостю.', delay: 350 }]);
+}
+
+function showCalc(){
+  const p = priceOf(draft.from, draft.to);
+  draft.nights = p.nights;
+  draft.base = p.total;
+  bot('guest', [{
+    text: '🧾 <b>Расчёт за ' + p.nights + ' ' + plural(p.nights, 'ночь', 'ночи', 'ночей') + '</b>\n' +
+      p.lines.join('\n') + '\n\nИтого: <b>' + fmt(p.total) + '</b>\n\n' +
+      '🛁 Добавить сауну на дровах (+' + fmt(CFG.saunaPrice) + ')?',
+    delay: 500,
+    kb: [
+      [btn('🛁 Да, добавить сауну +' + fmt(CFG.saunaPrice), () => onSaunaChoice(true))],
+      [btn('Продолжить без сауны', () => onSaunaChoice(false))],
+    ],
+  }]);
+}
+
+function onSaunaChoice(yes){
+  draft.sauna = yes;
+  wait = { role: 'guest', handle: inputName };
+  bot('guest', [{
+    text: (yes ? 'Отлично, сауна будет ждать 🔥\n\n' : 'Хорошо, без сауны.\n\n') + 'Как к вам обращаться? Напишите имя.',
+    delay: 450,
+  }]);
+}
+
+function inputName(text){
+  const name = text.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (name.length < 2) {
+    wait = { role: 'guest', handle: inputName };
+    bot('guest', [{ text: 'Имя кажется коротким 🙂 Напишите, как к вам обращаться.', delay: 300 }]);
+    return;
+  }
+  draft.name = name;
+  wait = { role: 'guest', handle: inputPhone };
+  bot('guest', [{
+    text: esc(name) + ', оставьте, пожалуйста, телефон для связи — например, <b>+7 900 123-45-67</b>.',
+    delay: 450,
+  }]);
+}
+
+function inputPhone(text){
+  const digits = text.replace(/\D/g, '');
+  if (digits.length < 10) {
+    wait = { role: 'guest', handle: inputPhone };
+    bot('guest', [{ text: 'Не похоже на номер 🤔 Напишите телефон цифрами: +7 900 123-45-67', delay: 300 }]);
+    return;
+  }
+  draft.phone = text.trim().slice(0, 25);
+  wait = null;
+  bot('guest', [{
+    text: summaryText(),
+    delay: 550,
+    kb: [[btn('✅ Отправить заявку', sendBooking)], [btn('❌ Отменить', cancelDraft)]],
+  }]);
+}
+
+function bookingTotal(d){
+  return d.base + (d.sauna ? CFG.saunaPrice : 0);
+}
+
+function summaryText(){
+  const total = bookingTotal(draft);
+  const prepay = Math.round(total * CFG.prepayPct / 100);
+  return '📋 <b>Проверьте заявку</b>\n\n' +
+    '🏡 ' + CFG.name + '\n' +
+    '👤 ' + esc(draft.name) + '\n' +
+    '📞 ' + esc(draft.phone) + '\n' +
+    '📅 ' + dShort(draft.from) + ' → ' + dShort(draft.to) + ' · ' + draft.nights + ' ' + plural(draft.nights, 'ночь', 'ночи', 'ночей') + '\n' +
+    '🛁 Сауна: ' + (draft.sauna ? 'да (+' + fmt(CFG.saunaPrice) + ')' : 'нет') + '\n' +
+    '💰 Итого: <b>' + fmt(total) + '</b>\n' +
+    'Предоплата ' + CFG.prepayPct + '%: ' + fmt(prepay);
+}
+
+function cancelDraft(){
+  draft = null;
+  bot('guest', [{ text: 'Хорошо, отменил 🙂 Выберите, что хотите сделать:', delay: 350, kb: mainMenuKb() }]);
+}
+
+async function sendBooking(){
+  const d = draft;
+  draft = null;
+  const total = bookingTotal(d);
+  const b = {
+    id: state.nextId++,
+    from: d.from, to: d.to, nights: d.nights,
+    total: total,
+    prepay: Math.round(total * CFG.prepayPct / 100),
+    sauna: d.sauna, name: d.name, phone: d.phone,
+    status: 'new', paidClaimed: false,
+  };
+  state.bookings.push(b);
+
+  await bot('guest', [{
+    text: '✅ Заявка №' + b.id + ' отправлена хозяину.\nОбычно он отвечает в течение 15 минут — как только подтвердит бронь, я пришлю сюда сообщение.',
+    delay: 600,
+  }]);
+  await bot('host', [{
+    text: hostCard(b),
+    delay: 500,
+    kb: [
+      [btn('✅ Подтвердить', () => hostConfirm(b)), btn('❌ Отклонить', () => hostReject(b))],
+      [btn('💬 Написать гостю', () => hostWrite(b))],
+    ],
+  }]);
+}
+
+function hostCard(b){
+  return '🔔 <b>Новая заявка №' + b.id + '</b>\n\n' +
+    '🏡 ' + CFG.name + '\n' +
+    '👤 ' + esc(b.name) + ' · ' + esc(b.phone) + '\n' +
+    '📅 ' + dShort(b.from) + ' → ' + dShort(b.to) + ' · ' + b.nights + ' ' + plural(b.nights, 'ночь', 'ночи', 'ночей') + '\n' +
+    '🛁 Сауна: ' + (b.sauna ? 'да' : 'нет') + '\n' +
+    '💰 ' + fmt(b.total) + ' · предоплата ' + CFG.prepayPct + '% — ' + fmt(b.prepay) + '\n' +
+    '⏳ Ждёт подтверждения';
+}
+
+/* =====================================================================
+   Сценарий хозяина
+   ===================================================================== */
+async function hostConfirm(b){
+  if (b.status !== 'new') return;
+  b.status = 'confirmed';
+  await bot('host', [{
+    text: '✅ Бронь №' + b.id + ' подтверждена.\nГостю отправлены реквизиты для предоплаты ' + fmt(b.prepay) + ' ₽.',
+    delay: 400,
+  }]);
+  await bot('guest', [{
+    text: payText(b),
+    delay: 900,
+    kb: [[btn('💳 Я оплатил', () => guestPaid(b))]],
+  }]);
+}
+
+function payText(b){
+  const deadline = addDays(TODAY, CFG.payDays);
+  return '✅ <b>Бронь №' + b.id + ' подтверждена!</b>\n\n' +
+    '📅 ' + dShort(b.from) + ' → ' + dShort(b.to) + ' · ' + b.nights + ' ' + plural(b.nights, 'ночь', 'ночи', 'ночей') + '\n' +
+    '💰 ' + fmt(b.total) + ' · предоплата ' + CFG.prepayPct + '% — <b>' + fmt(b.prepay) + '</b>\n\n' +
+    'Чтобы закрепить даты, переведите предоплату до ' + dShort(deadline) + ':\n' +
+    '💳 Карта (СБП): <code>' + CFG.card + '</code> — ' + CFG.cardHolder + '\n' +
+    'В комментарии — ваше имя.\n\n' +
+    'Когда оплатите — нажмите кнопку ниже 👇';
+}
+
+async function hostReject(b){
+  if (b.status !== 'new') return;
+  b.status = 'rejected';
+  await bot('host', [{
+    text: '❌ Отказ отправлен гостю. Даты ' + dShort(b.from) + ' → ' + dShort(b.to) + ' снова свободны в календаре.',
+    delay: 400,
+  }]);
+  await bot('guest', [{
+    text: '😔 К сожалению, хозяин не может подтвердить даты ' + dShort(b.from) + ' → ' + dShort(b.to) + '.\nВыберите другие — вдруг они свободны.',
+    delay: 800,
+    kb: [[btn('📅 Выбрать другие даты', onBook)]],
+  }]);
+}
+
+function hostWrite(b){
+  wait = { role: 'host', handle: text => hostWriteSend(b, text) };
+  bot('host', [{ text: '✍️ Напишите сообщение для гостя (' + esc(b.name) + ') одним текстом.', delay: 300 }]);
+}
+
+async function hostWriteSend(b, text){
+  await bot('guest', [{ text: '💬 <b>Хозяин:</b> ' + esc(text), delay: 450 }]);
+  await bot('host', [{ text: '✅ Отправлено гостю.', delay: 350 }]);
+}
+
+async function guestPaid(b){
+  if (b.status === 'paid') {
+    await bot('guest', [{ text: 'Оплата уже подтверждена — спасибо! 🎉', delay: 300 }]);
+    return;
+  }
+  if (b.paidClaimed) {
+    await bot('guest', [{ text: 'Уже передал хозяину — ждём подтверждения поступления 🙌', delay: 300 }]);
+    return;
+  }
+  b.paidClaimed = true;
+  await bot('guest', [{ text: '🙌 Спасибо! Передал хозяину — он проверит поступление и я подтвержу оплату.', delay: 450 }]);
+  await bot('host', [{
+    text: '💰 <b>Гость сообщил об оплате</b>\nЗаявка №' + b.id + ' · ' + esc(b.name) + ' · ' + fmt(b.prepay) + ' ₽.\nПроверьте поступление на карту.',
+    delay: 550,
+    kb: [[btn('✅ Оплата получена', () => hostConfirmPay(b))]],
+  }]);
+}
+
+async function hostConfirmPay(b){
+  if (b.status !== 'confirmed') return;
+  b.status = 'paid';
+  await bot('host', [{
+    text: '✅ Оплата зафиксирована. Бронь №' + b.id + ' полностью подтверждена, гостю отправлено сообщение.',
+    delay: 350,
+  }]);
+  await bot('guest', [{
+    text: '🎉 <b>Оплата получена — бронь №' + b.id + ' в силе!</b>\n\n' +
+      'Ждём вас <b>' + dShort(b.from) + '</b> с ' + CFG.checkinTime + '.\n' +
+      '📍 ' + CFG.address + '\n' +
+      'За день до заезда и в день заезда я напомню 📅',
+    delay: 700,
+    kb: [[btn('← В меню', onMenu)]],
+  }]);
+}
+
+/* =====================================================================
+   «Промотать время» — напоминания по расписанию
+   ===================================================================== */
+function lastBooking(statuses){
+  const list = state.bookings.filter(b => statuses.indexOf(b.status) !== -1);
+  return list.length ? list[list.length - 1] : null;
+}
+
+async function sim(kind){
+  if (kind === 'reset') { init(); return; }
+  if (locked) return;
+
+  if (kind === 'pay') {
+    const b = lastBooking(['confirmed']);
+    if (!b) {
+      const paid = lastBooking(['paid']);
+      toast(paid ? 'Гость уже оплатил — напоминание не нужно 👍'
+                 : 'Нет брони, ждущей оплаты. Оформите заявку и подтвердите её в чате «Хозяин».');
+      return;
+    }
+    await bot('guest', [{
+      text: '⏰ Напоминаю: бронь №' + b.id + ' (' + dShort(b.from) + ' → ' + dShort(b.to) + ') ждёт предоплату ' +
+        fmt(b.prepay) + ' ₽ до ' + dShort(addDays(TODAY, CFG.payDays)) + '.\nОплатите и нажмите кнопку 👇',
+      delay: 500,
+      kb: [[btn('💳 Я оплатил', () => guestPaid(b))]],
+    }]);
+    await bot('host', [{ text: '📤 Напоминание об оплате отправлено гостю: заявка №' + b.id + ' · ' + esc(b.name) + ' · ' + fmt(b.prepay) + ' ₽.', delay: 400 }]);
+    return;
+  }
+
+  const b = lastBooking(['paid', 'confirmed']);
+  if (!b) {
+    toast('Нет активной брони. Оформите заявку, подтвердите её и отметьте оплату.');
+    return;
+  }
+  const paidMark = b.status === 'paid' ? 'депозит оплачен ✅' : 'оплата не отмечена ⚠️';
+
+  if (kind === 'day_before') {
+    await bot('guest', [{
+      text: '🔔 <b>Завтра заезд!</b>\n📅 ' + dShort(b.from) + ', с ' + CFG.checkinTime + '\n📍 ' + CFG.address +
+        '\n🅿️ Парковка во дворе — до 3 машин\n\nЕсли планы изменились — просто напишите мне.',
+      delay: 500,
+    }]);
+    await bot('host', [{
+      text: '📋 <b>Сводка на завтра</b>\nЗаезд: ' + esc(b.name) + ' · ' + esc(b.phone) +
+        '\n📅 ' + dShort(b.from) + ' с ' + CFG.checkinTime + ' · ' + b.nights + ' ' + plural(b.nights, 'ночь', 'ночи', 'ночей') +
+        '\n🛁 Сауна: ' + (b.sauna ? 'да' : 'нет') + ' · 💰 ' + fmt(b.total) + ' · ' + paidMark,
+      delay: 450,
+    }]);
+    return;
+  }
+
+  if (kind === 'day_of') {
+    await bot('guest', [{
+      text: '🏡 <b>Сегодня ваш заезд!</b>\nЖдём вас с ' + CFG.checkinTime + '.\n📍 ' + CFG.address +
+        '\nВыезд — ' + dShort(b.to) + ' до ' + CFG.checkoutTime + '. Хорошей дороги! 🚗',
+      delay: 500,
+    }]);
+    await bot('host', [{
+      text: '📋 <b>Сегодня заезд</b>\n' + esc(b.name) + ' · ' + esc(b.phone) + ' · с ' + CFG.checkinTime +
+        ' · ' + b.nights + ' ' + plural(b.nights, 'ночь', 'ночи', 'ночей') + ' · ' + paidMark,
+      delay: 450,
+    }]);
+  }
+}
+
+/* =====================================================================
+   Ввод текста
+   ===================================================================== */
+function onSend(){
+  const inp = document.getElementById('inp');
+  const text = inp.value.trim();
+  if (!text || locked) return;
+  inp.value = '';
+  const role = current;
+  addMsg(role, { who: 'me', text: esc(text) });
+
+  if (wait && wait.role === role) {
+    const w = wait;
+    wait = null;
+    w.handle(text);
+    return;
+  }
+  if (role === 'guest') {
+    bot('guest', [{ text: 'Не понял сообщение 🤔 Выберите, пожалуйста, действие кнопкой ниже.', delay: 350, kb: mainMenuKb() }]);
+  } else {
+    bot('host', [{ text: 'Здесь приходят уведомления о заявках. Отвечайте кнопками на карточке заявки 👆', delay: 300 }]);
+  }
+}
+
+/* =====================================================================
+   Переключение ролей, сброс, тост
+   ===================================================================== */
+function setRole(r){
+  current = r;
+  unread[r] = 0;
+  document.querySelectorAll('.roles button').forEach(btnEl => {
+    btnEl.classList.toggle('active', btnEl.dataset.role === r);
+  });
+  renderBadges();
+  renderChat();
+}
+
+let toastTimer;
+function toast(t){
+  const el = document.getElementById('toast');
+  el.textContent = t;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function init(){
+  state = { nextId: 1, bookings: [] };
+  current = 'guest';
+  chats = { guest: [], host: [] };
+  unread = { guest: 0, host: 0 };
+  typing = { guest: false, host: false };
+  wait = null;
+  draft = null;
+  locked = false;
+
+  chats.guest.push({ who: 'me', text: '/start', time: nowHM() });
+  chats.guest.push({ who: 'bot', text: welcomeText(), kb: mainMenuKb(), time: nowHM() });
+  chats.host.push({ who: 'bot', text: hostIntro(), time: nowHM() });
+
+  document.querySelectorAll('.roles button').forEach(btnEl => {
+    btnEl.classList.toggle('active', btnEl.dataset.role === 'guest');
+  });
+  renderBadges();
+  renderChat();
+}
+
+/* =====================================================================
+   Старт
+   ===================================================================== */
+document.querySelectorAll('.roles button').forEach(btnEl => {
+  btnEl.addEventListener('click', () => setRole(btnEl.dataset.role));
+});
+document.querySelectorAll('.demo button[data-sim]').forEach(btnEl => {
+  btnEl.addEventListener('click', () => sim(btnEl.dataset.sim));
+});
+document.getElementById('send').addEventListener('click', onSend);
+document.getElementById('inp').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); onSend(); }
+});
+document.getElementById('clock').textContent = nowHM();
+init();
+</script>
+</body>
+</html>
