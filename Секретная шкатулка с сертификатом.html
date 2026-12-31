@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Секретная шкатулка — Подарок для Ксении</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Элегантные шрифты с поддержкой кириллицы -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        champagne: '#F2E9DC',
+                        sand: '#E8DAC6',
+                        gold: {
+                            light: '#DFC9A4',
+                            DEFAULT: '#B89660',
+                            dark: '#8C6D3F',
+                            deep: '#6B512A',
+                        },
+                        graphite: '#2E2A26',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --gold-grad: linear-gradient(135deg, #DFC9A4 0%, #B89660 45%, #8C6D3F 100%);
+            --velvet-bg: radial-gradient(circle at top, #FDFBF7 0%, #F4ECE0 55%, #EADDC9 100%);
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--velvet-bg);
+            color: #2E2A26;
+            overflow-x: hidden;
+        }
+
+        /* Мягкие фоновые блики */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+
+        /* Контейнер для фоновых искорок */
+        #sparkles-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .bg-sparkle {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #FFF8E7 0%, #D9BC8A 55%, rgba(184, 150, 96, 0) 100%);
+            animation: floatSparkle var(--dur, 7s) ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatSparkle {
+            0%, 100% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-32px) scale(1.1);
+                opacity: var(--max-op, 0.75);
+            }
+        }
+
+        /* === 3D ШКАТУЛКА === */
+        .casket-stage {
+            perspective: 1100px;
+            position: relative;
+            width: 240px;
+            height: 180px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .casket-stage {
+                width: 290px;
+                height: 210px;
+            }
+        }
+
+        .casket-glow {
+            position: absolute;
+            left: 50%;
+            top: 48%;
+            width: 220px;
+            height: 140px;
+            transform: translate(-50%, -50%) scale(0.4);
+            background: radial-gradient(ellipse at center, rgba(255, 244, 214, 0.98) 0%, rgba(223, 201, 164, 0.65) 40%, rgba(184, 150, 96, 0) 75%);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+        }
+
+        .casket.is-open .casket-glow {
+            opacity: 1;
+            transform: translate(-50%, -70%) scale(1.65);
+        }
+
+        .casket {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Тень под шкатулкой */
+        .casket-shadow {
+            position: absolute;
+            bottom: 4px;
+            left: 10%;
+            right: 10%;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(107, 81, 42, 0.28) 0%, rgba(107, 81, 42, 0) 72%);
+            filter: blur(4px);
+            z-index: 0;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+        }
+
+        .casket.is-open .casket-shadow {
+            transform: scale(1.08);
+            opacity: 0.7;
+        }
+
+        /* Основание (корпус) шкатулки */
+        .casket-base {
+            position: absolute;
+            bottom: 18px;
+            left: 6%;
+            right: 6%;
+            height: 54%;
+            border-radius: 10px 10px 16px 16px;
+            background: linear-gradient(180deg, #F8F1E5 0%, #EFE2CE 55%, #E0CCA9 100%);
+            border: 1.5px solid #C8AB78;
+            box-shadow:
+                inset 0 2px 6px rgba(255, 255, 255, 0.85),
+                inset 0 -8px 18px rgba(140, 109, 63, 0.16),
+                0 12px 24px -10px rgba(107, 81, 42, 0.28);
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        /* Внутренняя декоративная рамка на корпусе */
+        .casket-base::before {
+            content: '';
+            position: absolute;
+            inset: 9px 11px;
+            border: 1px solid rgba(184, 150, 96, 0.55);
+            border-radius: 7px 7px 11px 11px;
+            pointer-events: none;
+        }
+
+        /* Золотая полоса по нижнему краю */
+        .casket-base::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 8px;
+            background: var(--gold-grad);
+            opacity: 0.85;
+        }
+
+        /* Бархатная полость внутри шкатулки (видна при открытии) */
+        .casket-inside {
+            position: absolute;
+            bottom: calc(18px + 50%);
+            left: 8%;
+            right: 8%;
+            height: 28px;
+            border-radius: 50% 50% 8px 8px / 60% 60% 8px 8px;
+            background: linear-gradient(180deg, #8C6D3F 0%, #D9C29B 65%, #FBF6EE 100%);
+            border: 1px solid #C8AB78;
+            z-index: 1;
+            opacity: 0;
+            transform: scaleY(0.5);
+            transform-origin: bottom center;
+            transition: opacity 0.6s ease 0.15s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .casket.is-open .casket-inside {
+            opacity: 1;
+            transform: scaleY(1);
+        }
+
+        /* Крышка шкатулки */
+        .casket-lid {
+            position: absolute;
+            bottom: calc(18px + 52%);
+            left: 4.5%;
+            right: 4.5%;
+            height: 36%;
+            border-radius: 14px 14px 6px 6px;
+            background: linear-gradient(175deg, #FFFDF9 0%, #F5ECDC 52%, #E3CFAF 100%);
+            border: 1.5px solid #C4A46D;
+            box-shadow:
+                inset 0 2px 5px rgba(255, 255, 255, 0.95),
+                inset 0 -6px 12px rgba(140, 109, 63, 0.16),
+                0 6px 14px -4px rgba(107, 81, 42, 0.22);
+            transform-origin: center top;
+            transform: rotateX(0deg);
+            transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
+            z-index: 4;
+            backface-visibility: visible;
+        }
+
+        /* Внутренняя рамка на крышке */
+        .casket-lid::before {
+            content: '';
+            position: absolute;
+            inset: 7px 10px;
+            border: 1px solid rgba(184, 150, 96, 0.55);
+            border-radius: 9px 9px 4px 4px;
+            pointer-events: none;
+        }
+
+        /* Нижняя золотая кайма крышки */
+        .casket-lid::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 6px;
+            background: var(--gold-grad);
+        }
+
+        /* Открытое состояние крышки */
+        .casket.is-open .casket-lid {
+            transform: rotateX(126deg) translateY(-6px);
+            box-shadow: 0 -10px 25px -8px rgba(140, 109, 63, 0.25);
+        }
+
+        /* Золотая застёжка / замочек */
+        .casket-clasp {
+            position: absolute;
+            left: 50%;
+            top: 32%;
+            transform: translate(-50%, -50%);
+            width: 38px;
+            height: 44px;
+            z-index: 6;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            filter: drop-shadow(0 4px 6px rgba(107, 81, 42, 0.25));
+        }
+
+        .casket.is-open .casket-clasp {
+            transform: translate(-50%, -140%) rotateX(75deg) scale(0.75);
+            opacity: 0.15;
+        }
+
+        /* Анимация встряхивания при неверном пароле */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            18% { transform: translateX(-8px) rotate(-1deg); }
+            36% { transform: translateX(8px) rotate(1deg); }
+            54% { transform: translateX(-6px) rotate(-0.6deg); }
+            72% { transform: translateX(6px) rotate(0.6deg); }
+            88% { transform: translateX(-2px); }
+        }
+
+        .shake {
+            animation: gentleShake 0.55s ease-in-out;
+        }
+
+        /* Появление блока с сертификатом */
+        @keyframes revealCertificate {
+            0% {
+                opacity: 0;
+                transform: translateY(36px) scale(0.94);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .reveal-cert {
+            animation: revealCertificate 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Холст для золотого конфетти */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="antialiased relative min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+
+    <!-- Декоративные мягкие блики фона -->
+    <div class="ambient-glow w-72 h-72 sm:w-96 sm:h-96 bg-gold-light/60 -top-20 -left-20"></div>
+    <div class="ambient-glow w-72 h-72 sm:w-96 sm:h-96 bg-sand/90 -bottom-24 -right-24"></div>
+
+    <!-- Мерцающие фоновые искорки -->
+    <div id="sparkles-bg" aria-hidden="true"></div>
+
+    <!-- Canvas для праздничного всплеска золотых блёсток -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Основная карточка -->
+    <main class="relative z-10 w-full max-w-2xl bg-white/75 backdrop-blur-md border border-gold-light/80 rounded-[28px] shadow-[0_24px_70px_-20px_rgba(140,109,63,0.22)] p-6 sm:p-10 md:p-12 overflow-hidden">
+        <!-- Тонкая внутренняя золотая рамка -->
+        <div class="absolute inset-3 sm:inset-4 border border-gold-light/55 rounded-[20px] pointer-events-none"></div>
+
+        <!-- ВЕРХНИЙ ЭКРАН: Шкатулка и ввод пароля -->
+        <section id="locked-view" class="relative z-10 flex flex-col items-center text-center transition-all duration-700">
+            <!-- Небольшой бейдж сверху -->
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream border border-gold-light/70 text-[11px] uppercase tracking-[0.22em] text-gold-dark font-medium mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                </svg>
+                Особый подарок
+            </span>
+
+            <!-- Заголовок -->
+            <h1 class="font-display text-3xl sm:text-4xl md:text-[42px] font-semibold text-gold-dark tracking-tight leading-tight">
+                Секретная шкатулка
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-stone-600 max-w-md leading-relaxed">
+                Введите заветную фразу, чтобы открыть подарок
+            </p>
+
+            <!-- 3D Шкатулка -->
+            <div id="casket-wrapper" class="mt-8 mb-6 w-full flex justify-center">
+                <div class="casket-stage">
+                    <div id="casket" class="casket">
+                        <div class="casket-shadow"></div>
+                        <div class="casket-glow"></div>
+                        <div class="casket-inside"></div>
+
+                        <!-- Крышка -->
+                        <div class="casket-lid">
+                            <!-- Изящная монограмма / цветочный штрих на крышке -->
+                            <div class="absolute inset-0 flex items-center justify-center opacity-70">
+                                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-gold-dark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M32 10C34.5 20 44 29.5 54 32C44 34.5 34.5 44 32 54C29.5 44 20 34.5 10 32C20 29.5 29.5 20 32 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                    <circle cx="32" cy="32" r="4" fill="currentColor" fill-opacity="0.35"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Замочек / застёжка -->
+                        <div class="casket-clasp" aria-hidden="true">
+                            <svg viewBox="0 0 44 50" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="claspGrad" x1="0" y1="0" x2="44" y2="50" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F2E2C4"/>
+                                        <stop offset="50%" stop-color="#C5A267"/>
+                                        <stop offset="100%" stop-color="#8C6D3F"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="6" y="3" width="32" height="42" rx="10" fill="url(#claspGrad)" stroke="#7B5E33" stroke-width="1.2"/>
+                                <rect x="10" y="7" width="24" height="34" rx="7" fill="none" stroke="#FFF8EB" stroke-opacity="0.6" stroke-width="1"/>
+                                <circle cx="22" cy="21" r="4.5" fill="#5D4623"/>
+                                <path d="M19.8 23.5H24.2L25.4 33H18.6L19.8 23.5Z" fill="#5D4623"/>
+                            </svg>
+                        </div>
+
+                        <!-- Корпус шкатулки -->
+                        <div class="casket-base">
+                            <!-- Небольшие ножки шкатулки имитируются нижней каймой и тенью -->
+                            <div class="absolute inset-0 flex items-center justify-center pt-3">
+                                <svg class="w-24 h-8 text-gold-dark/45" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8 16H44M76 16H112" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                                    <path d="M60 6L63.2 12.8L70 16L63.2 19.2L60 26L56.8 19.2L50 16L56.8 12.8L60 6Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма ввода пароля -->
+            <form id="unlock-form" class="w-full max-w-md space-y-3.5" autocomplete="off">
+                <div class="relative">
+                    <input
+                        id="passphrase-input"
+                        type="text"
+                        placeholder="Введите пароль..."
+                        aria-label="Введите пароль"
+                        class="w-full px-5 py-3.5 sm:py-4 rounded-2xl bg-cream/90 border border-gold-light text-center text-graphite placeholder-stone-400 text-base shadow-inner focus:outline-none focus:ring-2 focus:ring-gold/45 focus:border-gold transition"
+                    >
+                </div>
+
+                <button
+                    id="open-btn"
+                    type="submit"
+                    class="w-full py-3.5 sm:py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark bg-[length:200%_auto] hover:bg-right text-white font-medium text-base tracking-wide shadow-[0_10px_25px_-8px_rgba(140,109,63,0.55)] active:scale-[0.99] transition-all duration-300 cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                    </svg>
+                    <span>Открыть шкатулку</span>
+                </button>
+            </form>
+
+            <!-- Сообщение об ошибке -->
+            <p id="error-message" class="mt-3.5 min-h-[24px] text-sm font-medium text-rose-700/90 opacity-0 transition-opacity duration-300" role="alert">
+                Неверный пароль. Попробуйте ещё раз!
+            </p>
+        </section>
+
+        <!-- НИЖНИЙ / ОТКРЫТЫЙ ЭКРАН: Подарочный сертификат -->
+        <section id="unlocked-view" class="relative z-10 hidden flex-col items-center text-center">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream border border-gold-light/80 text-[11px] uppercase tracking-[0.22em] text-gold-dark font-medium mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Шкатулка открыта
+            </span>
+
+            <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-gold-dark tracking-tight">
+                Сюрприз для Ксении!
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-stone-600 max-w-md">
+                Пусть этот подарок сохранит самые тёплые и красивые мгновения.
+            </p>
+
+            <!-- Рамка с изображением сертификата -->
+            <div class="mt-6 w-full max-w-lg rounded-2xl p-2.5 sm:p-3 bg-gradient-to-br from-cream via-white to-sand/60 border border-gold-light shadow-[0_18px_45px_-15px_rgba(107,81,42,0.28)]">
+                <button
+                    id="cert-zoom-trigger"
+                    type="button"
+                    class="block w-full rounded-xl overflow-hidden cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-gold"
+                    aria-label="Открыть сертификат в полном размере"
+                >
+                    <img
+                        id="certificate-img"
+                        src="https://raw.githubusercontent.com/anikeevmihail78-tech/anikeevmihail78-tech.github.io/577e5cd3b777edb2f5dba63f3b85b1dab921dfc8/1798713395143.jpg"
+                        alt="Подарочный сертификат на фотосессию для Ксении"
+                        class="w-full h-auto object-contain rounded-xl transition-transform duration-500 hover:scale-[1.015]"
+                    >
+                </button>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="mt-6 w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                    id="download-btn"
+                    type="button"
+                    class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-dark to-gold text-white font-medium shadow-md hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span>Скачать сертификат</span>
+                </button>
+
+                <a
+                    id="fullsize-link"
+                    href="https://raw.githubusercontent.com/anikeevmihail78-tech/anikeevmihail78-tech.github.io/577e5cd3b777edb2f5dba63f3b85b1dab921dfc8/1798713395143.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3.5 px-5 rounded-xl bg-cream border border-gold-light text-gold-dark font-medium hover:bg-sand/70 active:scale-[0.99] transition flex items-center justify-center gap-2"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    <span>Открыть в полном размере</span>
+                </a>
+            </div>
+
+            <button
+                id="close-btn"
+                type="button"
+                class="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm text-stone-500 hover:text-gold-dark hover:bg-cream/80 transition cursor-pointer"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Закрыть шкатулку</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- Полноэкранный просмотр (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-graphite/85 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Просмотр сертификата">
+        <button
+            id="lightbox-close"
+            type="button"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer"
+            aria-label="Закрыть просмотр"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <img
+            src="https://raw.githubusercontent.com/anikeevmihail78-tech/anikeevmihail78-tech.github.io/577e5cd3b777edb2f5dba63f3b85b1dab921dfc8/1798713395143.jpg"
+            alt="Подарочный сертификат на фотосессию для Ксении"
+            class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain"
+        >
+    </div>
+
+    <!-- Всплывающее уведомление -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-graphite text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        Готово
+    </div>
+
+    <script>
+        (function () {
+            const CERTIFICATE_URL = 'https://raw.githubusercontent.com/anikeevmihail78-tech/anikeevmihail78-tech.github.io/577e5cd3b777edb2f5dba63f3b85b1dab921dfc8/1798713395143.jpg';
+            const TARGET_WORDS = 'свет кадр 31 12 снято';
+
+            const lockedView = document.getElementById('locked-view');
+            const unlockedView = document.getElementById('unlocked-view');
+            const casket = document.getElementById('casket');
+            const casketWrapper = document.getElementById('casket-wrapper');
+            const unlockForm = document.getElementById('unlock-form');
+            const passphraseInput = document.getElementById('passphrase-input');
+            const errorMessage = document.getElementById('error-message');
+            const openBtn = document.getElementById('open-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const certZoomTrigger = document.getElementById('cert-zoom-trigger');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const toast = document.getElementById('toast');
+            const sparklesBg = document.getElementById('sparkles-bg');
+            const confettiCanvas = document.getElementById('confetti-canvas');
+            const ctx = confettiCanvas.getContext('2d');
+
+            let isUnlocking = false;
+            let toastTimer = null;
+            let confettiParticles = [];
+            let confettiRaf = null;
+
+            // Мягкие уведомления вместо alert
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2600);
+            }
+
+            // Создание плавающих золотых искорок на фоне
+            function createBackgroundSparkles() {
+                const count = 24;
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'bg-sparkle';
+                    const size = Math.random() * 8 + 4;
+                    el.style.width = `${size}px`;
+                    el.style.height = `${size}px`;
+                    el.style.left = `${Math.random() * 100}%`;
+                    el.style.top = `${Math.random() * 100}%`;
+                    el.style.setProperty('--dur', `${5 + Math.random() * 6}s`);
+                    el.style.setProperty('--max-op', (0.35 + Math.random() * 0.5).toFixed(2));
+                    el.style.animationDelay = `${Math.random() * 6}s`;
+                    sparklesBg.appendChild(el);
+                }
+            }
+
+            // Нормализация введённой фразы:
+            // нижний регистр, удаление пунктуации, схлопывание пробелов, замена ё -> е
+            function normalizePhrase(value) {
+                return value
+                    .toLowerCase()
+                    .replace(/ё/g, 'е')
+                    .replace(/[.,!?;:"«»'()—–-]+/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            // Подготовка canvas для золотого конфетти
+            function resizeCanvas() {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+            }
+
+            // Всплеск золотых конфетти и искорок при открытии шкатулки
+            function launchGoldConfetti() {
+                resizeCanvas();
+                const colors = ['#DFC9A4', '#B89660', '#8C6D3F', '#FFF6DF', '#E8CE9E', '#C9A86A'];
+                const originX = confettiCanvas.width / 2;
+                const originY = Math.min(confettiCanvas.height * 0.42, 340);
+
+                confettiParticles = [];
+                for (let i = 0; i < 95; i++) {
+                    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+                    const speed = 4 + Math.random() * 9.5;
+                    confettiParticles.push({
+                        x: originX + (Math.random() - 0.5) * 40,
+                        y: originY + (Math.random() - 0.5) * 20,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 1.5,
+                        size: 3 + Math.random() * 6,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        rotation: Math.random() * Math.PI * 2,
+                        vr: (Math.random() - 0.5) * 0.22,
+                        shape: Math.random() > 0.35 ? 'rect' : 'circle',
+                        gravity: 0.14 + Math.random() * 0.08,
+                        drag: 0.985,
+                    });
+                }
+
+                if (confettiRaf) cancelAnimationFrame(confettiRaf);
+
+                function tick() {
+                    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    let alive = false;
+
+                    for (const p of confettiParticles) {
+                        p.vx *= p.drag;
+                        p.vy *= p.drag;
+                        p.vy += p.gravity;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rotation += p.vr;
+                        p.alpha -= 0.0085;
+
+                        if (p.alpha > 0.02) {
+                            alive = true;
+                            ctx.save();
+                            ctx.globalAlpha = Math.max(0, p.alpha);
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate(p.rotation);
+                            ctx.fillStyle = p.color;
+                            if (p.shape === 'rect') {
+                                ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+                            } else {
+                                ctx.beginPath();
+                                ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+                            ctx.restore();
+                        }
+                    }
+
+                    if (alive) {
+                        confettiRaf = requestAnimationFrame(tick);
+                    } else {
+                        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    }
+                }
+
+                tick();
+            }
+
+            // Реакция на неверный пароль
+            function showWrongPassword() {
+                errorMessage.classList.remove('opacity-0');
+                errorMessage.classList.add('opacity-100');
+
+                casketWrapper.classList.remove('shake');
+                passphraseInput.classList.remove('shake');
+                void casketWrapper.offsetWidth; // перезапуск CSS-анимации
+                casketWrapper.classList.add('shake');
+                passphraseInput.classList.add('shake');
+                passphraseInput.focus();
+            }
+
+            // Плавное открытие шкатулки
+            function unlockCasket() {
+                isUnlocking = true;
+                errorMessage.classList.remove('opacity-100');
+                errorMessage.classList.add('opacity-0');
+                openBtn.disabled = true;
+                passphraseInput.disabled = true;
+
+                // 1. Открываем крышку и зажигаем тёплое сияние
+                casket.classList.add('is-open');
+
+                // 2. Через небольшой момент запускаем золотое конфетти
+                setTimeout(() => {
+                    launchGoldConfetti();
+                }, 260);
+
+                // 3. Плавно показываем сертификат
+                setTimeout(() => {
+                    lockedView.classList.add('opacity-0', 'scale-95');
+                    setTimeout(() => {
+                        lockedView.classList.add('hidden');
+                        unlockedView.classList.remove('hidden');
+                        unlockedView.classList.add('flex', 'reveal-cert');
+                        isUnlocking = false;
+                    }, 480);
+                }, 1150);
+            }
+
+            // Закрытие шкатулки для повторного проигрывания
+            function resetCasket() {
+                unlockedView.classList.add('hidden');
+                unlockedView.classList.remove('flex', 'reveal-cert');
+
+                lockedView.classList.remove('hidden', 'opacity-0', 'scale-95');
+                casket.classList.remove('is-open');
+                openBtn.disabled = false;
+                passphraseInput.disabled = false;
+                passphraseInput.value = '';
+                errorMessage.classList.remove('opacity-100');
+                errorMessage.classList.add('opacity-0');
+
+                setTimeout(() => passphraseInput.focus(), 300);
+            }
+
+            // Скачивание сертификата (с резервным открытием в новой вкладке)
+            async function downloadCertificate() {
+                try {
+                    const response = await fetch(CERTIFICATE_URL);
+                    if (!response.ok) throw new Error('Network error');
+                    const blob = await response.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = 'podarochnyi-sertifikat-kseniya.jpg';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+                    showToast('Сертификат сохранён');
+                } catch (err) {
+                    window.open(CERTIFICATE_URL, '_blank', 'noopener,noreferrer');
+                    showToast('Открыли сертификат в новой вкладке');
+                }
+            }
+
+            // Обработка отправки формы
+            unlockForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (isUnlocking) return;
+
+                const normalized = normalizePhrase(passphraseInput.value);
+                if (normalized === TARGET_WORDS) {
+                    unlockCasket();
+                } else {
+                    showWrongPassword();
+                }
+            });
+
+            passphraseInput.addEventListener('input', () => {
+                if (errorMessage.classList.contains('opacity-100')) {
+                    errorMessage.classList.remove('opacity-100');
+                    errorMessage.classList.add('opacity-0');
+                }
+            });
+
+            downloadBtn.addEventListener('click', downloadCertificate);
+            closeBtn.addEventListener('click', resetCasket);
+
+            // Lightbox
+            certZoomTrigger.addEventListener('click', () => {
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+            });
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+            }
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('load', () => {
+                createBackgroundSparkles();
+                resizeCanvas();
+            });
+        })();
+    </script>
+</body>
+</html>
